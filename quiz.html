@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>الاختبار التجريبي — عايد | STEP 2026</title>
+<link rel="icon" href="images/favicon.ico" type="image/x-icon"/>
+<link rel="stylesheet" href="css/shared.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css"/>
+<style>
+/* ══════════════════════════════════════
+   LEMS-STYLE QUIZ SYSTEM
+══════════════════════════════════════ */
+
+/* ── Start Screen ── */
+.start-screen {
+  min-height: 70vh;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; text-align: center; padding: 40px 20px;
+}
+.start-logo-ring {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,174,27,0.15), rgba(15,53,92,0.5));
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; margin: 0 auto 24px;
+  animation: float 5s ease-in-out infinite;
+  box-shadow: 0 0 40px rgba(247,174,27,0.15);
+}
+.start-title { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 900; margin-bottom: 12px; }
+.start-desc { color: var(--muted); font-size: 1rem; max-width: 560px; margin: 0 auto 32px; line-height: 1.85; }
+.start-stats-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
+  max-width: 640px; margin: 0 auto 36px; width: 100%;
+}
+@media(max-width:600px){ .start-stats-grid{ grid-template-columns: repeat(2,1fr); } }
+.start-stat {
+  background: var(--grad-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 16px 12px; text-align: center;
+}
+.start-stat .ssn { font-size: 1.6rem; font-weight: 900; background: var(--grad-gold); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+.start-stat .ssl { font-size: 0.7rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+.start-rules {
+  background: var(--grad-card); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 24px; max-width: 560px;
+  width: 100%; margin: 0 auto 32px; text-align: right;
+}
+.start-rules h3 { font-size: 0.95rem; font-weight: 900; color: var(--gold); margin-bottom: 16px; display:flex;align-items:center;gap:8px; }
+.start-rules ul { display: flex; flex-direction: column; gap: 10px; }
+.start-rules li { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--text2); }
+.start-rules li i { color: var(--gold); font-size: 0.85rem; flex-shrink: 0; }
+.section-selector {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+  max-width: 640px; width: 100%; margin: 0 auto 28px;
+}
+@media(max-width:600px){ .section-selector{ grid-template-columns: repeat(2,1fr); } }
+.sec-select-btn {
+  padding: 14px 10px; border-radius: var(--radius-sm);
+  border: 2px solid var(--border); background: var(--glass);
+  color: var(--muted); font-family: var(--font); font-weight: 800;
+  font-size: 0.85rem; cursor: pointer; transition: var(--transition);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.sec-select-btn .ss-icon { font-size: 1.5rem; }
+.sec-select-btn:hover, .sec-select-btn.selected {
+  border-color: var(--border2); background: var(--gold-glass); color: var(--text);
+}
+.sec-select-btn.selected { border-color: var(--gold); }
+
+/* ── LEMS-Style Exam Interface ── */
+.lems-wrap {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+  min-height: 80vh;
+}
+@media(max-width:1000px){ .lems-wrap { grid-template-columns: 1fr; } }
+
+/* Left Panel */
+.lems-panel {
+  background: var(--grad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position: sticky; top: 110px;
+  overflow: hidden;
+}
+.lp-header {
+  background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+  padding: 20px;
+  border-bottom: 1px solid var(--border2);
+}
+.lp-logo {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+.lp-logo img { width: 38px; height: 38px; border-radius: 8px; background: #fff; padding: 3px; object-fit: contain; }
+.lp-logo-txt .t1 { font-size: 0.85rem; font-weight: 900; color: var(--gold); }
+.lp-logo-txt .t2 { font-size: 0.65rem; color: var(--muted); }
+
+/* Big Timer */
+.lp-timer {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  text-align: center;
+}
+.lpt-label { font-size: 0.65rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.lpt-val {
+  font-size: 2rem; font-weight: 900; font-variant-numeric: tabular-nums;
+  background: var(--grad-gold); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  line-height: 1;
+}
+
+/* Section tabs in panel */
+.lp-sections { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.lp-sec-title { font-size: 0.68rem; font-weight: 900; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+.lp-sec-btn {
+  width: 100%;
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: transparent;
+  color: var(--muted); font-family: var(--font); font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.lp-sec-btn:hover { border-color: var(--border2); color: var(--text); background: var(--glass2); }
+.lp-sec-btn.active {
+  background: linear-gradient(135deg, rgba(247,174,27,0.15), rgba(247,174,27,0.05));
+  border-color: var(--border2); color: var(--gold);
+}
+.lp-sec-btn.done {
+  border-color: rgba(34,197,94,0.3); color: #4ade80;
+  background: rgba(34,197,94,0.06);
+}
+.lp-sec-icon { width: 30px; height: 30px; border-radius: 8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+.lp-sec-info { flex:1; text-align:right; }
+.lp-sec-name { font-weight: 800; font-size: 0.85rem; }
+.lp-sec-progress { font-size: 0.68rem; color: var(--muted); }
+.lp-sec-score-badge {
+  font-size: 0.72rem; font-weight: 900;
+  padding: 2px 8px; border-radius: 50px;
+  background: var(--glass2); color: var(--muted);
+}
+.lp-sec-btn.done .lp-sec-score-badge { background: rgba(34,197,94,0.15); color: #4ade80; }
+
+/* Mini progress bars */
+.lp-sec-bar { height: 2px; background: var(--glass2); border-radius: 1px; margin-top: 6px; }
+.lp-sec-bar-fill { height: 100%; border-radius: 1px; transition: width 0.5s ease; }
+
+/* Overall progress in panel */
+.lp-overall {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+.lp-overall-row { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
+.lp-overall-row span:last-child { color: var(--gold); font-weight: 800; }
+
+/* Question map */
+.lp-qmap {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+}
+.lp-qmap-title { font-size: 0.68rem; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 900; margin-bottom: 10px; }
+.qmap-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
+}
+.qm-cell {
+  width: 100%; aspect-ratio: 1;
+  border-radius: 5px; border: 1px solid var(--border);
+  background: var(--glass); font-size: 0.6rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s; color: var(--muted2);
+}
+.qm-cell.answered-correct { background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4); color: #4ade80; }
+.qm-cell.answered-wrong   { background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4); color: #f87171; }
+.qm-cell.current          { border-color: var(--gold); color: var(--gold); background: rgba(247,174,27,0.1); }
+.qm-cell:hover            { border-color: var(--border2); }
+
+/* Right / Main Exam Area */
+.lems-main { min-width: 0; }
+
+/* Exam header bar */
+.exam-header-bar {
+  background: var(--grad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.ehb-left { display: flex; align-items: center; gap: 12px; }
+.ehb-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+}
+.ehb-title { font-size: 1.1rem; font-weight: 900; }
+.ehb-sub { font-size: 0.76rem; color: var(--muted); }
+.ehb-right { display: flex; gap: 20px; align-items: center; }
+.ehb-stat { text-align: center; }
+.ehb-stat .en { font-size: 1.3rem; font-weight: 900; color: var(--gold); line-height: 1; }
+.ehb-stat .el { font-size: 0.62rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+
+/* Section progress bar */
+.sec-prog-bar-wrap {
+  margin-bottom: 20px;
+}
+.spb-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.spb-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+.spb-count { font-size: 0.78rem; color: var(--gold); font-weight: 900; }
+
+/* LEMS Question Card */
+.lems-q-card {
+  background: var(--grad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.2s;
+  animation: fadeUp 0.3s ease both;
+}
+.lems-q-card.answered { border-color: rgba(247,174,27,0.2); }
+.lems-q-card.correct-card { border-color: rgba(34,197,94,0.3); }
+.lems-q-card.wrong-card { border-color: rgba(239,68,68,0.25); }
+
+/* Question number strip */
+.q-num-strip {
+  background: linear-gradient(135deg, rgba(247,174,27,0.08), transparent);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.q-num-pill {
+  background: var(--grad-gold); color: #000;
+  padding: 3px 12px; border-radius: 50px;
+  font-size: 0.72rem; font-weight: 900;
+}
+.q-type-tag {
+  font-size: 0.7rem; color: var(--muted); font-weight: 700;
+  display: flex; align-items: center; gap: 5px;
+}
+.q-share-icon {
+  background: none; border: none; cursor: pointer;
+  color: var(--muted); font-size: 0.85rem;
+  padding: 4px 8px; border-radius: 6px;
+  transition: var(--transition);
+}
+.q-share-icon:hover { color: var(--gold); background: var(--gold-glass); }
+
+/* Passage */
+.passage-lems {
+  margin: 16px 20px 0;
+  background: rgba(59,130,246,0.05);
+  border: 1px solid rgba(59,130,246,0.18);
+  border-right: 4px solid var(--info);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 16px;
+}
+.passage-lems p { font-size: 0.9rem; color: var(--text2); line-height: 1.9; direction: ltr; text-align: left; }
+
+/* Question text */
+.q-body { padding: 16px 20px 12px; }
+.q-text-lems {
+  font-size: 1rem; font-weight: 700; line-height: 1.75; color: var(--text);
+  margin-bottom: 18px;
+}
+
+/* Answer options — LEMS style */
+.options-lems { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.opt-lems {
+  width: 100%;
+  display: flex; align-items: center; gap: 0;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--glass);
+  overflow: hidden;
+  cursor: pointer; transition: all 0.2s;
+  font-family: var(--font);
+}
+.opt-lems:hover:not(:disabled) {
+  border-color: var(--border2);
+  background: rgba(247,174,27,0.05);
+}
+.opt-lems:focus-visible { outline: 2px solid var(--gold); }
+.opt-lems .ol-letter {
+  width: 44px; min-width: 44px; height: 44px;
+  background: var(--glass2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 900; color: var(--muted);
+  border-left: 1.5px solid var(--border);
+  transition: all 0.2s; flex-shrink: 0;
+}
+.opt-lems .ol-text {
+  flex: 1; padding: 10px 14px;
+  font-size: 0.92rem; font-weight: 600; color: var(--text2);
+  text-align: right;
+}
+.opt-lems .ol-indicator {
+  width: 36px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0;
+  border-right: 1.5px solid var(--border);
+}
+/* Selected */
+.opt-lems.selected {
+  border-color: var(--gold);
+  background: rgba(247,174,27,0.08);
+}
+.opt-lems.selected .ol-letter {
+  background: var(--gold); color: #000;
+  border-color: var(--gold);
+}
+/* Correct */
+.opt-lems.opt-correct {
+  border-color: var(--success) !important;
+  background: rgba(34,197,94,0.08) !important;
+}
+.opt-lems.opt-correct .ol-letter {
+  background: var(--success) !important; color: #fff !important;
+  border-color: var(--success) !important;
+}
+.opt-lems.opt-correct .ol-indicator::after { content: '✓'; color: var(--success); font-weight: 900; }
+/* Wrong */
+.opt-lems.opt-wrong {
+  border-color: var(--danger) !important;
+  background: rgba(239,68,68,0.06) !important;
+}
+.opt-lems.opt-wrong .ol-letter {
+  background: var(--danger) !important; color: #fff !important;
+  border-color: var(--danger) !important;
+}
+.opt-lems.opt-wrong .ol-indicator::after { content: '✗'; color: var(--danger); font-weight: 900; }
+
+.opt-lems:disabled { cursor: default; }
+
+/* Explanation */
+.exp-lems {
+  display: none;
+  margin: 0 20px 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.87rem; line-height: 1.75;
+  animation: fadeUp 0.3s ease;
+}
+.exp-lems.show { display: flex; gap: 10px; align-items: flex-start; }
+.exp-lems.exp-correct { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); color: #86efac; }
+.exp-lems.exp-wrong   { background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.2); color: #fca5a5; }
+.exp-lems .exp-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* ══════════════════════════════════════
+   SECTION COMPLETION MODAL — FULLY RESPONSIVE
+══════════════════════════════════════ */
+.sec-complete-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sec-complete-overlay.open {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+.sec-complete-box {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  animation: scaleIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+  margin: auto;
+  box-sizing: border-box;
+}
+.sec-complete-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(247,174,27,0.08), transparent);
+  pointer-events: none;
+}
+/* Smaller circles on mobile */
+.sec-circle-wrap {
+  position: relative; display: inline-block; margin-bottom: 16px;
+}
+.sec-score-circle {
+  width: 110px; height: 110px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 5px solid;
+  margin: 0 auto;
+  position: relative;
+}
+.sec-circle-pct { font-size: 2rem; font-weight: 900; line-height: 1; }
+.sec-circle-label { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+.sec-grade { font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; }
+.sec-msg {
+  color: var(--muted); font-size: 0.88rem; line-height: 1.75;
+  margin-bottom: 16px;
+}
+.sec-stats-row {
+  display: flex; gap: 8px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap;
+}
+.sec-stat-pill {
+  padding: 8px 14px; border-radius: var(--radius-sm);
+  background: var(--glass2); border: 1px solid var(--border);
+  text-align: center; min-width: 60px; flex: 1; max-width: 90px;
+}
+.sec-stat-pill .sn { font-size: 1.2rem; font-weight: 900; line-height: 1; }
+.sec-stat-pill .sl { font-size: 0.6rem; color: var(--muted); margin-top: 3px; }
+
+/* Quran/Hadith block in modal */
+.modal-quran {
+  background: linear-gradient(135deg, rgba(247,174,27,0.06), rgba(15,53,92,0.3));
+  border: 1px solid var(--border2);
+  border-right: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px; margin-bottom: 16px; text-align: right;
+}
+.modal-quran .mq-text { font-size: 0.95rem; font-weight: 700; color: var(--gold-pale); line-height: 1.85; margin-bottom: 5px; }
+.modal-quran .mq-ref { font-size: 0.72rem; color: var(--muted); }
+
+/* Share buttons in modal */
+.modal-share-btns {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;
+}
+.msb {
+  display: flex; align-items: center; gap: 6px;
+  padding: 9px 14px; border-radius: 50px;
+  font-family: var(--font); font-weight: 800; font-size: 0.78rem;
+  border: none; cursor: pointer; transition: var(--transition);
+}
+.msb:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.msb-tg  { background: #229ED9; color: #fff; }
+.msb-wa  { background: #25D366; color: #fff; }
+.msb-tw  { background: #1DA1F2; color: #fff; }
+.msb-cp  { background: var(--glass2); border: 1px solid var(--border); color: var(--text); }
+
+.modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ── Responsive: modal adjustments on small screens ── */
+@media (max-width: 480px) {
+  .sec-complete-overlay { padding: 10px; }
+  .sec-complete-box { padding: 20px 14px; border-radius: 16px; }
+  .sec-score-circle { width: 90px; height: 90px; border-width: 4px; }
+  .sec-circle-pct { font-size: 1.7rem; }
+  .sec-grade { font-size: 1.2rem; }
+  .sec-msg { font-size: 0.82rem; }
+  .sec-stats-row { gap: 6px; }
+  .sec-stat-pill { padding: 6px 10px; min-width: 54px; }
+  .sec-stat-pill .sn { font-size: 1rem; }
+  .msb { padding: 8px 11px; font-size: 0.73rem; gap: 5px; }
+  .modal-quran { padding: 12px 12px; }
+  .modal-quran .mq-text { font-size: 0.88rem; }
+}
+
+  pointer-events: none;
+}
+
+/* ── STORE CTA BUTTON (after each section) ── */
+.store-cta-block {
+  background: linear-gradient(135deg, rgba(247,174,27,0.10), rgba(15,53,92,0.5));
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 20px 18px;
+  margin-bottom: 18px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.store-cta-block::before {
+  content: '🛒';
+  position: absolute; left: 14px; top: 10px;
+  font-size: 3rem; opacity: 0.10; pointer-events: none;
+}
+.store-cta-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--grad-gold); color: #000;
+  padding: 4px 13px; border-radius: 50px;
+  font-size: 0.72rem; font-weight: 900; margin-bottom: 10px;
+}
+.store-cta-title {
+  font-size: 1.1rem; font-weight: 900;
+  color: var(--gold-pale); margin-bottom: 6px;
+}
+.store-cta-desc {
+  font-size: 0.83rem; color: var(--muted);
+  margin-bottom: 14px; line-height: 1.7;
+}
+.store-cta-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn-store {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border-radius: 50px;
+  font-family: var(--font); font-weight: 900; font-size: 0.88rem;
+  border: none; cursor: pointer; transition: var(--transition);
+  text-decoration: none;
+}
+.btn-store:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(247,174,27,0.35); }
+.btn-store-main {
+  background: linear-gradient(135deg, #F7AE1B, #d4920f);
+  color: #000;
+  box-shadow: 0 4px 16px rgba(247,174,27,0.3);
+}
+.btn-store-tg {
+  background: #229ED9; color: #fff;
+}
+
+/* ── SMART COURSE CARD (inside section modal) ── */
+.smart-course-card {
+  background: linear-gradient(145deg, rgba(15,53,92,0.7), rgba(10,36,64,0.9));
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 22px 20px 18px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+  text-align: right;
+}
+.smart-course-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 80% 20%, rgba(247,174,27,0.12), transparent);
+  pointer-events: none;
+}
+.scc-ribbon {
+  position: absolute; top: 0; left: 0;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff; font-size: 0.65rem; font-weight: 900;
+  padding: 5px 14px 5px 10px;
+  border-radius: 0 0 14px 0;
+  display: flex; align-items: center; gap: 5px;
+  animation: ribbonPulse 2s ease-in-out infinite;
+}
+@keyframes ribbonPulse {
+  0%,100% { box-shadow: 0 2px 10px rgba(239,68,68,0.4); }
+  50%      { box-shadow: 0 2px 18px rgba(239,68,68,0.7); }
+}
+.scc-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--grad-gold); color: #000;
+  padding: 4px 12px; border-radius: 50px;
+  font-size: 0.7rem; font-weight: 900; margin-bottom: 10px;
+}
+.scc-name {
+  font-size: 1.15rem; font-weight: 900;
+  color: var(--gold-pale); margin-bottom: 4px; line-height: 1.4;
+}
+.scc-pitch {
+  font-size: 0.82rem; color: var(--text2);
+  margin-bottom: 14px; line-height: 1.7;
+}
+.scc-price-row {
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 16px;
+}
+.scc-price {
+  font-size: 1.8rem; font-weight: 900; color: var(--gold);
+  line-height: 1;
+}
+.scc-orig {
+  font-size: 0.9rem; color: var(--muted);
+  text-decoration: line-through;
+}
+.scc-save {
+  background: rgba(239,68,68,0.15); color: #f87171;
+  border: 1px solid rgba(239,68,68,0.3);
+  padding: 3px 10px; border-radius: 50px;
+  font-size: 0.7rem; font-weight: 900;
+}
+.scc-features {
+  display: flex; flex-direction: column; gap: 5px;
+  margin-bottom: 16px;
+}
+.scc-feat {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.8rem; color: var(--text2);
+}
+.scc-feat i { color: var(--success); font-size: 0.78rem; flex-shrink: 0; }
+.scc-cta-btn {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%;
+  padding: 14px 20px; border-radius: 50px;
+  font-family: var(--font); font-weight: 900; font-size: 0.95rem;
+  background: linear-gradient(135deg, #F7AE1B, #e09900);
+  color: #000; border: none; cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 6px 22px rgba(247,174,27,0.45);
+  transition: all 0.3s ease;
+  animation: ctaPulse 2.5s ease-in-out infinite;
+}
+.scc-cta-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 32px rgba(247,174,27,0.6);
+}
+@keyframes ctaPulse {
+  0%,100% { box-shadow: 0 6px 22px rgba(247,174,27,0.45); }
+  50%      { box-shadow: 0 6px 32px rgba(247,174,27,0.7); }
+}
+.scc-sub-note {
+  text-align: center; font-size: 0.72rem;
+  color: var(--muted); margin-top: 8px;
+}
+.scc-sub-note i { color: var(--success); }
+
+/* ── REMAINING SECTIONS NAV (inside section modal) ── */
+.remaining-secs-block {
+  background: var(--glass);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 16px 14px;
+  margin-bottom: 18px;
+}
+.rsb-title {
+  font-size: 0.82rem; font-weight: 900;
+  color: var(--text2); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 7px;
+}
+.rsb-title i { color: var(--gold); }
+.rsb-grid {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.rsb-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 50px;
+  font-family: var(--font); font-weight: 800; font-size: 0.8rem;
+  border: 1.5px solid var(--border2);
+  background: var(--glass2); color: var(--text);
+  cursor: pointer; transition: all 0.25s ease;
+  text-decoration: none;
+}
+.rsb-btn:hover {
+  border-color: var(--gold); color: var(--gold);
+  background: rgba(247,174,27,0.08);
+  transform: translateY(-2px);
+}
+.rsb-btn.done-sec {
+  border-color: var(--success);
+  background: rgba(34,197,94,0.08);
+  color: var(--success);
+  opacity: 0.7;
+}
+.rsb-progress-hint {
+  margin-top: 10px; font-size: 0.74rem;
+  color: var(--muted); text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+
+/* ══════════════════════════════════════
+   SINGLE-QUESTION UI — PROGRESS + NAV
+══════════════════════════════════════ */
+
+/* Progress row above the question */
+.sq-progress-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px 8px;
+  flex-wrap: wrap;
+}
+.sq-counter {
+  font-size: 0.82rem; font-weight: 800; color: var(--text2);
+  white-space: nowrap;
+}
+.sq-counter strong { color: var(--gold); font-size: 1rem; }
+
+/* Dot progress indicator */
+.sq-dots {
+  display: flex; gap: 5px; flex-wrap: wrap; flex: 1;
+}
+.qdot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--glass2); border: 1.5px solid var(--border);
+  transition: all 0.3s ease;
+}
+.qdot-ok  { background: rgba(34,197,94,0.5);  border-color: var(--success); }
+.qdot-err { background: rgba(239,68,68,0.4);  border-color: var(--danger); }
+.qdot-cur { background: rgba(247,174,27,0.5); border-color: var(--gold); transform: scale(1.25); }
+
+/* Thin progress bar */
+.sq-prog-bar-wrap {
+  height: 4px; background: var(--glass2); border-radius: 2px;
+  margin: 0 20px 14px; overflow: hidden;
+}
+.sq-prog-bar-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-pale));
+  transition: width 0.5s ease;
+}
+
+/* Navigation row (next / finish) */
+.sq-nav-row {
+  display: flex; justify-content: flex-end; padding: 0 20px 20px;
+  animation: fadeUp 0.35s ease;
+}
+
+/* NEXT button — large, prominent, gold */
+.sq-next-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 30px; border-radius: 50px;
+  background: linear-gradient(135deg, #F7AE1B, #d4920f);
+  color: #000; font-family: var(--font); font-weight: 900;
+  font-size: 1rem; border: none; cursor: pointer;
+  box-shadow: 0 6px 22px rgba(247,174,27,0.45);
+  transition: all 0.3s ease;
+  animation: nextPulse 2s ease-in-out infinite;
+}
+.sq-next-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 32px rgba(247,174,27,0.6);
+}
+@keyframes nextPulse {
+  0%,100% { box-shadow: 0 6px 22px rgba(247,174,27,0.45); }
+  50%      { box-shadow: 0 8px 30px rgba(247,174,27,0.7); }
+}
+
+/* FINISH SECTION button — special */
+.sq-finish-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  animation: finishPulse 2s ease-in-out infinite;
+}
+.sq-finish-btn:hover {
+  box-shadow: 0 10px 32px rgba(34,197,94,0.55);
+}
+@keyframes finishPulse {
+  0%,100% { box-shadow: 0 6px 22px rgba(34,197,94,0.4); }
+  50%      { box-shadow: 0 8px 30px rgba(34,197,94,0.65); }
+}
+
+/* Next section button in modal */
+.btn-next-sec {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; border-radius: 50px;
+  font-size: 1rem; font-weight: 900;
+  animation: nextSecPulse 2s ease-in-out infinite;
+}
+@keyframes nextSecPulse {
+  0%,100% { box-shadow: 0 6px 22px rgba(247,174,27,0.4); }
+  50%      { box-shadow: 0 8px 30px rgba(247,174,27,0.7); }
+}
+
+/* ══════════════════════════════════════
+   SECTION ALERT BLOCK (Complete sections reminder)
+══════════════════════════════════════ */
+.sec-alert-block {
+  background: linear-gradient(135deg, rgba(247,174,27,0.07), rgba(15,53,92,0.4));
+  border: 1.5px solid rgba(247,174,27,0.3);
+  border-right: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 18px 18px 14px;
+  margin-bottom: 18px;
+  display: flex; gap: 14px; align-items: flex-start;
+  text-align: right;
+}
+.sab-icon {
+  font-size: 1.8rem; flex-shrink: 0; margin-top: 2px;
+  animation: bounce 1.5s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+.sab-body { flex: 1; }
+.sab-title {
+  font-size: 0.95rem; font-weight: 900; color: var(--gold-pale);
+  margin-bottom: 6px;
+}
+.sab-desc {
+  font-size: 0.82rem; color: var(--muted); line-height: 1.75;
+  margin-bottom: 10px;
+}
+.sab-desc strong { color: var(--text); }
+.sab-rem-label {
+  font-size: 0.75rem; font-weight: 800; color: var(--muted2);
+  text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+}
+
+/* ── FINAL RESULT ── */
+.final-screen {
+  animation: fadeUp 0.5s ease;
+}
+.fr-hero-lems {
+  background: linear-gradient(145deg, var(--navy-deep) 0%, var(--navy) 60%, var(--bg2) 100%);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 56px 36px 48px;
+  text-align: center;
+  position: relative; overflow: hidden;
+  margin-bottom: 28px;
+}
+.fr-hero-lems::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 30%, rgba(247,174,27,0.1), transparent);
+  pointer-events: none;
+}
+.fr-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.fr-confetti span {
+  position: absolute; width: 8px; height: 8px; border-radius: 2px;
+  animation: confettiDrop 4s ease-in forwards;
+}
+@keyframes confettiDrop {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(300px) rotate(360deg); opacity: 0; }
+}
+.fr-big-score {
+  width: 170px; height: 170px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 6px solid; margin: 0 auto 24px; position: relative; z-index: 1;
+}
+.fr-big-score::after {
+  content: ''; position: absolute; inset: -10px; border-radius: 50%;
+  animation: pulse-ring 2.5s ease-out infinite;
+}
+.fr-score-num { font-size: 3rem; font-weight: 900; line-height: 1; }
+.fr-score-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+.fr-title { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; margin-bottom: 10px; position: relative; z-index: 1; }
+.fr-subtitle { color: var(--muted); font-size: 0.95rem; max-width: 520px; margin: 0 auto 28px; line-height: 1.85; position: relative; z-index: 1; }
+
+/* Breakdown grid */
+.fr-breakdown-lems {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
+  margin-bottom: 28px;
+}
+@media(max-width:700px){ .fr-breakdown-lems { grid-template-columns: 1fr 1fr; } }
+.fr-sec-card {
+  background: var(--grad-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 18px; text-align: center;
+  position: relative; overflow: hidden; transition: var(--transition);
+}
+.fr-sec-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.fr-sec-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+}
+.fr-sec-icon { font-size: 2rem; margin-bottom: 8px; }
+.fr-sec-name { font-size: 0.75rem; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.fr-sec-score { font-size: 1.5rem; font-weight: 900; line-height: 1; }
+.fr-sec-pct { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+.fr-sec-mini-bar { height: 4px; border-radius: 2px; margin-top: 10px; }
+
+/* Section-by-section review table */
+.fr-review-table {
+  background: var(--grad-card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; margin-bottom: 28px;
+}
+.frt-header {
+  background: rgba(247,174,27,0.06);
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+  font-size: 0.9rem; font-weight: 900; display: flex; align-items: center; gap: 8px;
+}
+.frt-rows { padding: 8px 0; }
+.frt-row {
+  display: flex; align-items: center; padding: 14px 24px;
+  border-bottom: 1px solid var(--border); gap: 16px;
+  transition: background 0.2s;
+}
+.frt-row:last-child { border-bottom: none; }
+.frt-row:hover { background: var(--glass2); }
+.frt-icon { font-size: 1.5rem; flex-shrink: 0; }
+.frt-name { flex: 1; font-weight: 800; font-size: 0.9rem; }
+.frt-score { font-size: 0.9rem; font-weight: 900; }
+.frt-grade { padding: 4px 12px; border-radius: 50px; font-size: 0.72rem; font-weight: 900; }
+.frt-bar-wrap { width: 100px; }
+.frt-bar { height: 6px; border-radius: 3px; background: var(--glass2); overflow: hidden; }
+.frt-bar-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+@media(max-width:600px){ .frt-bar-wrap { display:none; } }
+
+/* Rec course card in final */
+.rec-course-lems {
+  background: linear-gradient(135deg, rgba(247,174,27,0.05), rgba(15,53,92,0.4));
+  border: 2px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 32px; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.rec-course-lems::after {
+  content: '🏆'; position: absolute; left: 24px; top: 16px;
+  font-size: 5rem; opacity: 0.07; pointer-events: none;
+}
+.rcl-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--grad-gold); color: #000;
+  padding: 5px 14px; border-radius: 50px;
+  font-size: 0.75rem; font-weight: 900; margin-bottom: 14px;
+}
+.rcl-title { font-size: 1.6rem; font-weight: 900; margin-bottom: 8px; }
+.rcl-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 20px; max-width: 500px; }
+.rcl-features { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+@media(max-width:500px){ .rcl-features { grid-template-columns: 1fr; } }
+.rcl-feat { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--text2); }
+.rcl-feat i { color: var(--success); font-size: 0.85rem; flex-shrink: 0; }
+.rcl-price-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+.rcl-price { font-size: 2.2rem; font-weight: 900; color: var(--gold); }
+.rcl-orig { font-size: 1rem; color: var(--muted); text-decoration: line-through; }
+.rcl-disc { background: var(--danger-bg); color: var(--danger); padding: 4px 12px; border-radius: 50px; font-size: 0.78rem; font-weight: 900; }
+
+/* Study plan */
+.study-plan-lems {
+  background: var(--grad-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; margin-bottom: 28px;
+}
+.spl-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.spl-header h3 { font-size: 1rem; font-weight: 900; }
+.sp-weeks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:600px){ .sp-weeks-grid { grid-template-columns: 1fr; } }
+.sp-week-card {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px;
+}
+.sp-week-title { font-size: 0.78rem; font-weight: 900; color: var(--gold); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.sp-days-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.sp-day-pill {
+  padding: 4px 8px; border-radius: 5px;
+  background: var(--glass2); border: 1px solid var(--border);
+  text-align: center; font-size: 0.6rem;
+}
+.sp-day-pill .dd { color: var(--muted); }
+.sp-day-pill .dt { color: var(--text2); font-weight: 700; }
+
+/* Final share block */
+.final-share {
+  background: var(--grad-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; margin-bottom: 28px;
+}
+.final-share-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 900; }
+.final-share-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+.final-share-quran {
+  background: linear-gradient(135deg, rgba(247,174,27,0.06), rgba(15,53,92,0.3));
+  border: 1px solid var(--border2); border-right: 4px solid var(--gold);
+  border-radius: var(--radius-sm); padding: 16px 20px; margin-bottom: 20px;
+}
+.fsq-text { font-size: 1rem; font-weight: 700; color: var(--gold-pale); line-height: 1.9; margin-bottom: 6px; }
+.fsq-ref { font-size: 0.75rem; color: var(--muted); }
+.final-share-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.fsb {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 50px;
+  font-family: var(--font); font-weight: 800; font-size: 0.88rem;
+  border: none; cursor: pointer; transition: var(--transition);
+}
+.fsb:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.fsb-tg  { background: #229ED9; color: #fff; }
+.fsb-wa  { background: #25D366; color: #fff; }
+.fsb-tw  { background: #1DA1F2; color: #fff; }
+.fsb-cp  { background: var(--glass2); border: 1px solid var(--border); color: var(--text); }
+
+/* ── QUESTION SHARE MODAL ── */
+.q-share-modal {
+  display: none; position: fixed; inset: 0; z-index: 4000;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.q-share-modal.open { display: flex; animation: fadeIn 0.25s ease; }
+.q-share-box {
+  background: var(--card2); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 28px;
+  max-width: 440px; width: 100%;
+  animation: scaleIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+}
+.qsb-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.qsb-title { font-size:1rem; font-weight:900; display:flex; align-items:center; gap:8px; }
+.qsb-close { background:none; border:none; color:var(--muted); cursor:pointer; font-size:1.1rem; padding:4px 8px; border-radius:6px; transition:color 0.2s; }
+.qsb-close:hover { color:var(--danger); }
+.qsb-text {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 12px 14px;
+  font-size: 0.84rem; color: var(--text2); line-height: 1.75;
+  margin-bottom: 16px; direction: rtl;
+}
+.qsb-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.qsb-btn {
+  flex: 1; min-width: 100px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 16px; border-radius: 50px;
+  font-family: var(--font); font-weight: 800; font-size: 0.84rem;
+  border: none; cursor: pointer; transition: var(--transition);
+}
+.qsb-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.qsb-tg  { background: #229ED9; color: #fff; }
+.qsb-wa  { background: #25D366; color: #fff; }
+.qsb-tw  { background: #1DA1F2; color: #fff; }
+.qsb-cp  { background: var(--glass2); border: 1px solid var(--border); color: var(--text); }
+
+/* ── FLOATING AI ASSISTANT ── */
+.ai-assistant-btn {
+  position: fixed; bottom: 90px; left: 28px; z-index: 950;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  border: 2px solid var(--border2);
+  box-shadow: 0 8px 32px rgba(15,53,92,0.5), 0 0 0 0 rgba(247,174,27,0.4);
+  color: var(--gold); font-size: 1.4rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: var(--transition);
+  animation: assistantPulse 3s ease-in-out infinite;
+}
+@keyframes assistantPulse {
+  0%, 100% { box-shadow: 0 8px 32px rgba(15,53,92,0.5), 0 0 0 0 rgba(247,174,27,0.3); }
+  50% { box-shadow: 0 8px 32px rgba(15,53,92,0.5), 0 0 0 10px rgba(247,174,27,0); }
+}
+.ai-assistant-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--gold);
+  box-shadow: 0 12px 40px rgba(15,53,92,0.6), var(--glow);
+}
+.ai-notif-badge {
+  position: absolute; top: -4px; right: -4px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gold); color: #000;
+  font-size: 0.6rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  animation: bounceIn 0.5s ease;
+}
+@keyframes bounceIn {
+  0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); }
+}
+
+.ai-chat-panel {
+  position: fixed; bottom: 165px; left: 28px; z-index: 960;
+  width: 360px; max-height: 560px;
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow2), var(--glow);
+  display: none; flex-direction: column;
+  overflow: hidden; animation: scaleIn 0.3s ease;
+}
+.ai-chat-panel.open { display: flex; }
+.acp-header {
+  background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--border2);
+  flex-shrink: 0;
+}
+.acp-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,174,27,0.3), rgba(15,53,92,0.8));
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.acp-info { flex: 1; }
+.acp-name { font-weight: 900; font-size: 0.88rem; color: var(--gold); }
+.acp-status { font-size: 0.68rem; color: var(--success); }
+.acp-close {
+  background: none; border: none; color: var(--muted);
+  font-size: 1rem; cursor: pointer; padding: 4px;
+  transition: color 0.2s;
+}
+.acp-close:hover { color: var(--danger); }
+
+.acp-messages {
+  flex: 1; overflow-y: auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  scroll-behavior: smooth;
+}
+.acp-msg {
+  max-width: 90%; padding: 10px 14px;
+  border-radius: 14px; font-size: 0.84rem; line-height: 1.65;
+  animation: fadeUp 0.3s ease;
+}
+.acp-msg.bot {
+  background: rgba(247,174,27,0.08);
+  border: 1px solid rgba(247,174,27,0.15);
+  color: var(--text2);
+  align-self: flex-start;
+  border-bottom-right-radius: 4px;
+}
+.acp-msg.user {
+  background: var(--navy);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  align-self: flex-end;
+  border-bottom-left-radius: 4px;
+}
+.acp-msg .bot-name { font-size: 0.65rem; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+
+.acp-typing {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 14px;
+  font-size: 0.78rem; color: var(--muted);
+  background: rgba(247,174,27,0.04);
+  flex-shrink: 0;
+}
+.acp-typing .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); animation: typingDot 1.2s ease-in-out infinite;
+}
+.acp-typing .dot:nth-child(2) { animation-delay: 0.2s; }
+.acp-typing .dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingDot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+.acp-quick-btns {
+  padding: 10px 14px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0;
+  background: rgba(0,0,0,0.1);
+}
+.acp-quick {
+  padding: 5px 12px; border-radius: 50px;
+  background: var(--glass2); border: 1px solid var(--border);
+  color: var(--text2); font-family: var(--font); font-size: 0.72rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition); white-space: nowrap;
+}
+.acp-quick:hover { border-color: var(--border2); color: var(--gold); background: var(--gold-glass); }
+
+.acp-input-row {
+  padding: 12px 14px; border-top: 1px solid var(--border);
+  display: flex; gap: 8px; flex-shrink: 0;
+  background: var(--card2);
+}
+.acp-input {
+  flex: 1; background: var(--glass2); border: 1px solid var(--border);
+  border-radius: 50px; padding: 8px 14px;
+  color: var(--text); font-family: var(--font); font-size: 0.84rem;
+  outline: none; transition: border-color 0.2s;
+  direction: rtl;
+}
+.acp-input:focus { border-color: var(--border2); }
+.acp-input::placeholder { color: var(--muted); }
+.acp-send {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--grad-gold); border: none;
+  color: #000; font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: var(--transition); flex-shrink: 0;
+}
+.acp-send:hover { transform: scale(1.1); box-shadow: var(--glow); }
+
+/* Mobile: hide sidebar panel, show floating toggle */
+@media(max-width:1000px) {
+  .lems-panel { display: none; }
+  .lems-panel.mobile-open {
+    display: block;
+    position: fixed; top: 0; right: 0; bottom: 0; width: 280px;
+    z-index: 2000; overflow-y: auto;
+    box-shadow: var(--shadow2);
+    animation: slideInRight 0.3s ease;
+  }
+  @keyframes slideInRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  .mobile-panel-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 1999; backdrop-filter: blur(4px);
+  }
+}
+
+/* Mobile exam toolbar */
+.mobile-exam-toolbar {
+  display: none;
+  background: var(--grad-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 16px;
+  margin-bottom: 16px;
+  align-items: center; justify-content: space-between; gap: 12px;
+}
+@media(max-width:1000px){ .mobile-exam-toolbar { display: flex; } }
+.met-timer { font-size: 1.2rem; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+.met-progress { font-size: 0.78rem; color: var(--muted); }
+.met-panel-btn {
+  background: var(--glass2); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text);
+  padding: 6px 12px; font-family: var(--font); font-size: 0.8rem;
+  cursor: pointer; display: flex; align-items: center; gap: 5px;
+  font-weight: 700;
+}
+
+/* Tooltip for copied */
+.copy-toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: var(--success); color: #fff;
+  padding: 10px 20px; border-radius: 50px;
+  font-weight: 800; font-size: 0.85rem;
+  z-index: 9999; opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.copy-toast.show { opacity: 1; }
+
+/* ══════════════════════════════════════════════
+   COMPREHENSIVE RESPONSIVE — ALL DEVICES
+══════════════════════════════════════════════ */
+
+/* ── Tablet / Mid screens (≤ 768px) ── */
+@media (max-width: 768px) {
+
+  /* Start screen */
+  .start-title { font-size: 1.6rem; }
+  .start-desc  { font-size: 0.88rem; }
+  .start-rules { padding: 16px; }
+  .start-rules li { font-size: 0.82rem; }
+
+  /* Exam header bar */
+  .exam-header-bar { padding: 12px 16px; gap: 8px; }
+  .ehb-title { font-size: 0.95rem; }
+  .ehb-sub   { font-size: 0.68rem; }
+  .ehb-stat .en { font-size: 1.1rem; }
+  .ehb-right { gap: 14px; }
+
+  /* Question card */
+  .lems-q-card { border-radius: 12px; }
+  .q-num-strip { padding: 8px 14px; }
+  .q-body      { padding: 14px 14px 10px; }
+  .q-text-lems { font-size: 0.95rem; margin-bottom: 14px; }
+  .opt-lems .ol-text { font-size: 0.88rem; padding: 10px 12px; }
+  .opt-lems .ol-letter { width: 38px; min-width: 38px; height: 38px; font-size: 0.72rem; }
+  .opt-lems .ol-indicator { width: 32px; height: 38px; }
+  .exp-lems { margin: 0 14px 14px; font-size: 0.83rem; }
+
+  /* Single-question nav */
+  .sq-progress-row { padding: 10px 14px 6px; gap: 8px; }
+  .sq-prog-bar-wrap { margin: 0 14px 12px; }
+  .sq-nav-row { padding: 0 14px 16px; }
+  .sq-next-btn { padding: 13px 24px; font-size: 0.92rem; }
+  .sq-finish-btn { font-size: 0.92rem; }
+
+  /* Passage */
+  .passage-lems { margin: 12px 14px 0; }
+  .passage-lems p { font-size: 0.85rem; }
+
+  /* Final result */
+  .fr-hero-lems { padding: 36px 20px 32px; }
+  .fr-big-score { width: 140px; height: 140px; border-width: 5px; }
+  .fr-score-num { font-size: 2.5rem; }
+  .fr-title    { font-size: 1.4rem; }
+  .fr-subtitle  { font-size: 0.88rem; }
+
+  /* Section alert block */
+  .sec-alert-block { flex-direction: row; gap: 10px; }
+  .sab-icon { font-size: 1.4rem; }
+  .sab-title { font-size: 0.88rem; }
+  .sab-desc  { font-size: 0.78rem; }
+}
+
+/* ── Small mobile (≤ 480px) ── */
+@media (max-width: 480px) {
+
+  /* Layout */
+  .container { padding: 0 12px; }
+
+  /* Start screen */
+  .start-logo-ring { width: 90px; height: 90px; font-size: 2.2rem; }
+  .start-title  { font-size: 1.4rem; }
+  .start-desc   { font-size: 0.84rem; margin-bottom: 24px; }
+  .start-stats-grid { gap: 10px; margin-bottom: 24px; }
+  .start-stat .ssn  { font-size: 1.3rem; }
+  .start-stat .ssl  { font-size: 0.65rem; }
+  .start-rules      { padding: 14px 12px; margin-bottom: 20px; }
+  .sec-select-btn   { padding: 10px 8px; font-size: 0.78rem; }
+  .sec-select-btn .ss-icon { font-size: 1.2rem; }
+
+  /* Exam area */
+  .exam-header-bar { flex-direction: column; align-items: flex-start; padding: 10px 12px; gap: 8px; }
+  .ehb-right { align-self: flex-end; }
+  .ehb-stat .en { font-size: 1rem; }
+
+  /* Q card */
+  .q-num-strip  { padding: 7px 12px; }
+  .q-num-pill   { font-size: 0.66rem; padding: 2px 10px; }
+  .q-type-tag   { font-size: 0.63rem; }
+  .q-body       { padding: 12px 12px 8px; }
+  .q-text-lems  { font-size: 0.88rem; line-height: 1.65; margin-bottom: 12px; }
+  .opt-lems .ol-letter { width: 34px; min-width: 34px; height: 36px; }
+  .opt-lems .ol-text   { font-size: 0.82rem; padding: 8px 10px; }
+  .opt-lems .ol-indicator { width: 28px; height: 36px; }
+  .exp-lems { margin: 0 12px 12px; padding: 10px 12px; font-size: 0.79rem; }
+
+  /* Nav button — full width on tiny screens */
+  .sq-nav-row { padding: 0 12px 14px; justify-content: stretch; }
+  .sq-next-btn { width: 100%; justify-content: center; padding: 13px 18px; font-size: 0.88rem; }
+
+  /* Progress dots — smaller */
+  .qdot { width: 8px; height: 8px; }
+  .sq-counter { font-size: 0.76rem; }
+
+  /* Section panel buttons */
+  .lp-sec-name     { font-size: 0.8rem; }
+  .lp-sec-progress { font-size: 0.63rem; }
+
+  /* Final result cards — 2 column */
+  .fr-breakdown-lems { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fr-sec-card { padding: 14px 10px; }
+  .fr-sec-icon { font-size: 1.5rem; }
+  .fr-sec-score { font-size: 1.2rem; }
+  .fr-hero-lems { padding: 28px 14px 24px; }
+  .fr-big-score { width: 120px; height: 120px; }
+  .fr-score-num { font-size: 2rem; }
+  .fr-title     { font-size: 1.2rem; }
+
+  /* Study plan days — wrap better */
+  .sp-days-row { gap: 4px; }
+  .sp-day-pill { min-width: 38px; }
+  .sp-day-pill .dd { font-size: 0.6rem; }
+  .sp-day-pill .dt { font-size: 0.55rem; }
+
+  /* Final share buttons */
+  .final-share-btns { gap: 7px; }
+  .fsb { padding: 9px 13px; font-size: 0.76rem; gap: 5px; }
+
+  /* Remaining section buttons */
+  .rsb-btn { padding: 7px 12px; font-size: 0.75rem; }
+
+  /* Alert block */
+  .sec-alert-block { padding: 14px 12px 12px; gap: 10px; }
+  .sab-icon { font-size: 1.3rem; }
+  .sab-title { font-size: 0.85rem; }
+  .sab-desc  { font-size: 0.76rem; }
+  .sab-rem-label { font-size: 0.7rem; }
+}
+
+/* ── Very small phones (≤ 360px) ── */
+@media (max-width: 360px) {
+  .sec-complete-box  { padding: 16px 10px; }
+  .sec-score-circle  { width: 80px; height: 80px; border-width: 3px; }
+  .sec-circle-pct    { font-size: 1.5rem; }
+  .sec-grade         { font-size: 1.1rem; }
+  .msb               { padding: 7px 9px; font-size: 0.7rem; }
+  .fr-breakdown-lems { grid-template-columns: 1fr 1fr; }
+  .fr-sec-card       { padding: 12px 8px; }
+  .fr-sec-score      { font-size: 1.1rem; }
+  .q-text-lems       { font-size: 0.83rem; }
+  .opt-lems .ol-text { font-size: 0.78rem; }
+}
+
+/* ── Wide tablets / small laptops (768px–1000px) ── */
+@media (min-width: 481px) and (max-width: 1000px) {
+  .fr-breakdown-lems { grid-template-columns: repeat(2, 1fr); }
+  .sp-weeks-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker-bar" role="marquee">
+  <div class="ticker-track">
+    <span class="ticker-item">📝 الاختبار التجريبي — 100 سؤال بأسلوب STEP الحديث</span>
+    <span class="ticker-item">⚡ تصحيح فوري مع شرح لكل سؤال</span>
+    <span class="ticker-item">🏆 نتائج تفصيلية + خطة مذاكرة ذكية</span>
+    <span class="ticker-item">🎓 أكاديمية عايد — ثق في الخبرة</span>
+    <span class="ticker-item">📩 للاستفسار: t.me/Ayed_Academy_2026</span>
+    <span class="ticker-item">📝 الاختبار التجريبي — 100 سؤال بأسلوب STEP الحديث</span>
+    <span class="ticker-item">⚡ تصحيح فوري مع شرح لكل سؤال</span>
+    <span class="ticker-item">🏆 نتائج تفصيلية + خطة مذاكرة ذكية</span>
+    <span class="ticker-item">🎓 أكاديمية عايد — ثق في الخبرة</span>
+    <span class="ticker-item">📩 للاستفسار: t.me/Ayed_Academy_2026</span>
+  </div>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="أكاديمية عايد" class="nav-logo-img"/>
+      <div class="nav-logo-text">
+        <div class="nav-logo-title">عايد | STEP 2026</div>
+        <div class="nav-logo-sub">أكاديمية عايد للغة الإنجليزية</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a>
+      <a href="summaries.html" class="nav-link"><i class="fas fa-book-open"></i> الملخصات</a>
+      <a href="quiz.html" class="nav-link active"><i class="fas fa-pen-fancy"></i> الاختبار</a>
+      <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" class="nav-link"><i class="fas fa-store"></i> المتجر</a>
+      <a href="https://t.me/stepp2024" target="_blank" class="nav-link" style="color:#229ED9;font-weight:900;"><i class="fab fa-telegram"></i> قناة أحدث التسريبات</a>
+    </div>
+    <a href="https://t.me/Ayed_Academy_2026" target="_blank" class="nav-cta btn btn-gold">
+      <i class="fab fa-telegram"></i> تواصل معنا
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة"><i class="fas fa-bars" id="navIcon"></i></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+    <a href="summaries.html"><i class="fas fa-book-open"></i> الملخصات</a>
+    <a href="quiz.html" class="active"><i class="fas fa-pen-fancy"></i> الاختبار</a>
+    <a href="https://t.me/Ayed_Academy_2026" target="_blank"><i class="fab fa-telegram"></i> تواصل معنا</a>
+    <a href="https://t.me/stepp2024" target="_blank" style="color:#229ED9;font-weight:900;"><i class="fab fa-telegram"></i> قناة أحدث التسريبات</a>
+  </div>
+</nav>
+
+<!-- ══ PAGE HERO ══ -->
+<div class="page-hero" style="padding:120px 0 40px;">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+      <span><i class="fas fa-chevron-left"></i></span>
+      <span>الاختبار التجريبي</span>
+    </div>
+    <h1 class="page-hero-title">
+      الاختبار التجريبي<br><span class="gold">STEP 2026</span>
+    </h1>
+    <p class="page-hero-desc">100 سؤال بأسلوب STEP الحديث — تصحيح فوري، شرح تفصيلي، ونتائج ذكية</p>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<main class="section" style="padding-top:30px;">
+  <div class="container">
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="start-screen">
+      <div class="start-logo-ring">📝</div>
+      <h2 class="start-title">اختبار STEP التجريبي</h2>
+      <p class="start-desc">100 سؤال موزعة على 4 أقسام تحاكي أسلوب اختبار STEP 2026 الفعلي. ستحصل على تصحيح فوري وشرح لكل سؤال وتقرير نتيجة متكامل.</p>
+
+      <div class="start-stats-grid">
+        <div class="start-stat">
+          <div class="ssn">100</div>
+          <div class="ssl">سؤال تفاعلي</div>
+        </div>
+        <div class="start-stat">
+          <div class="ssn">4</div>
+          <div class="ssl">أقسام مغطاة</div>
+        </div>
+        <div class="start-stat">
+          <div class="ssn">فوري</div>
+          <div class="ssl">تصحيح</div>
+        </div>
+        <div class="start-stat">
+          <div class="ssn">∞</div>
+          <div class="ssl">محاولات مجانية</div>
+        </div>
+      </div>
+
+      <div class="start-rules">
+        <h3><i class="fas fa-info-circle"></i> تعليمات الاختبار</h3>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> اختر إجابة واحدة لكل سؤال — لا يمكن تغيير الإجابة بعد الاختيار</li>
+          <li><i class="fas fa-check-circle"></i> ستظهر الإجابة الصحيحة وشرحها فورًا بعد كل إجابة</li>
+          <li><i class="fas fa-check-circle"></i> يمكنك التنقل بين الأقسام بحرية من الشريط الجانبي</li>
+          <li><i class="fas fa-check-circle"></i> ستظهر نتيجتك التفصيلية بعد اكتمال كل قسم</li>
+          <li><i class="fas fa-check-circle"></i> الاختبار مجاني تمامًا وغير محدود المحاولات</li>
+        </ul>
+      </div>
+
+      <div style="margin-bottom:24px;width:100%;max-width:560px;text-align:right;padding:0 4px;">
+        <div style="font-size:0.82rem;color:var(--gold);font-weight:900;margin-bottom:12px;"><i class="fas fa-play-circle"></i> اختر القسم الذي تريد البدء منه (اختياري):</div>
+        <div class="section-selector">
+          <button class="sec-select-btn selected" onclick="selectStartSection('grammar',this)">
+            <span class="ss-icon">✏️</span>
+            <span>Grammar</span>
+          </button>
+          <button class="sec-select-btn" onclick="selectStartSection('reading',this)">
+            <span class="ss-icon">📖</span>
+            <span>Reading</span>
+          </button>
+          <button class="sec-select-btn" onclick="selectStartSection('vocabulary',this)">
+            <span class="ss-icon">📝</span>
+            <span>Vocabulary</span>
+          </button>
+          <button class="sec-select-btn" onclick="selectStartSection('listening',this)">
+            <span class="ss-icon">🎧</span>
+            <span>Listening</span>
+          </button>
+        </div>
+      </div>
+
+      <button onclick="startExam()" class="btn btn-gold btn-xl" style="font-size:1.1rem;padding:18px 60px;">
+        <i class="fas fa-play-circle"></i> ابدأ الاختبار الآن
+      </button>
+
+      <!-- Store Banner on Start Screen -->
+      <div style="margin-top:28px;padding:20px 18px;background:linear-gradient(135deg,rgba(247,174,27,0.09),rgba(15,53,92,0.45));border:1.5px solid rgba(247,174,27,0.5);border-radius:14px;text-align:center;max-width:520px;width:100%;">
+        <div style="font-size:0.78rem;font-weight:900;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px;">
+          <i class="fas fa-star"></i> هل أنهيت اختبارك من قبل؟
+        </div>
+        <div style="font-size:1.05rem;font-weight:900;margin-bottom:6px;">🚀 انتقل للمستوى التالي مع دوراتنا!</div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;line-height:1.7;">دورات STEP 2026 المتخصصة — نتائج مضمونة أو استرداد كامل للمبلغ.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#F7AE1B,#d4920f);color:#000;font-weight:900;font-size:0.85rem;padding:10px 22px;border-radius:50px;text-decoration:none;box-shadow:0 4px 14px rgba(247,174,27,0.3);">
+            <i class="fas fa-store"></i> تصفح المتجر
+          </a>
+          <a href="https://t.me/Ayed_Academy_2026" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:rgba(34,158,217,0.15);border:1px solid rgba(34,158,217,0.4);color:#60CBFF;font-weight:800;font-size:0.85rem;padding:10px 22px;border-radius:50px;text-decoration:none;">
+            <i class="fab fa-telegram"></i> استفسر عبر تيليجرام
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXAM AREA (hidden until start) -->
+    <div id="examArea" style="display:none;">
+
+      <!-- Mobile Toolbar -->
+      <div class="mobile-exam-toolbar">
+        <div class="met-timer" id="mobileTimer">00:00</div>
+        <div class="met-progress" id="mobileProgress">0/100</div>
+        <button class="met-panel-btn" onclick="toggleMobilePanel()">
+          <i class="fas fa-list"></i> الأقسام
+        </button>
+      </div>
+
+      <div class="lems-wrap" id="lemsWrap">
+        <!-- LEFT PANEL -->
+        <aside class="lems-panel" id="lemsPanel">
+          <div class="lp-header">
+            <div class="lp-logo">
+              <img src="images/logo.png" alt="الأكاديمية"/>
+              <div class="lp-logo-txt">
+                <div class="t1">STEP 2026</div>
+                <div class="t2">أكاديمية عايد</div>
+              </div>
+            </div>
+            <div class="lp-timer">
+              <div class="lpt-label"><i class="fas fa-clock"></i> الوقت المنقضي</div>
+              <div class="lpt-val" id="timerDisplay">00:00</div>
+            </div>
+          </div>
+
+          <div class="lp-sections">
+            <div class="lp-sec-title">أقسام الاختبار</div>
+            <button class="lp-sec-btn active" id="lpbtn-grammar" onclick="goSection('grammar')">
+              <div class="lp-sec-icon icon-box-gold">✏️</div>
+              <div class="lp-sec-info">
+                <div class="lp-sec-name">Grammar</div>
+                <div class="lp-sec-progress" id="lprog-grammar">0 / 25</div>
+                <div class="lp-sec-bar"><div class="lp-sec-bar-fill" id="lbar-grammar" style="width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-pale))"></div></div>
+              </div>
+              <div class="lp-sec-score-badge" id="lscore-grammar">—</div>
+            </button>
+            <button class="lp-sec-btn" id="lpbtn-reading" onclick="goSection('reading')">
+              <div class="lp-sec-icon icon-box-navy">📖</div>
+              <div class="lp-sec-info">
+                <div class="lp-sec-name">Reading</div>
+                <div class="lp-sec-progress" id="lprog-reading">0 / 25</div>
+                <div class="lp-sec-bar"><div class="lp-sec-bar-fill" id="lbar-reading" style="width:0%;background:linear-gradient(90deg,var(--info),#60a5fa)"></div></div>
+              </div>
+              <div class="lp-sec-score-badge" id="lscore-reading">—</div>
+            </button>
+            <button class="lp-sec-btn" id="lpbtn-vocabulary" onclick="goSection('vocabulary')">
+              <div class="lp-sec-icon icon-box-success">📝</div>
+              <div class="lp-sec-info">
+                <div class="lp-sec-name">Vocabulary</div>
+                <div class="lp-sec-progress" id="lprog-vocabulary">0 / 25</div>
+                <div class="lp-sec-bar"><div class="lp-sec-bar-fill" id="lbar-vocabulary" style="width:0%;background:linear-gradient(90deg,var(--success),#4ade80)"></div></div>
+              </div>
+              <div class="lp-sec-score-badge" id="lscore-vocabulary">—</div>
+            </button>
+            <button class="lp-sec-btn" id="lpbtn-listening" onclick="goSection('listening')">
+              <div class="lp-sec-icon icon-box-purple">🎧</div>
+              <div class="lp-sec-info">
+                <div class="lp-sec-name">Listening</div>
+                <div class="lp-sec-progress" id="lprog-listening">0 / 25</div>
+                <div class="lp-sec-bar"><div class="lp-sec-bar-fill" id="lbar-listening" style="width:0%;background:linear-gradient(90deg,var(--purple),#c084fc)"></div></div>
+              </div>
+              <div class="lp-sec-score-badge" id="lscore-listening">—</div>
+            </button>
+          </div>
+
+          <div class="lp-overall">
+            <div class="lp-overall-row">
+              <span>الإجمالي</span>
+              <span id="overallProgress">0 / 100</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="overallBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="lp-qmap" id="lpQmap-grammar">
+            <div class="lp-qmap-title" id="qmap-sec-label">خريطة Grammar</div>
+            <div class="qmap-grid" id="qmap-grid"></div>
+          </div>
+        </aside>
+
+        <!-- MAIN EXAM CONTENT -->
+        <div class="lems-main" id="lemsMain">
+
+          <!-- Grammar Section -->
+          <div id="sec-grammar" class="sec-area">
+            <div class="exam-header-bar">
+              <div class="ehb-left">
+                <div class="ehb-icon icon-box-gold">✏️</div>
+                <div>
+                  <div class="ehb-title">Grammar & Structure</div>
+                  <div class="ehb-sub">القواعد النحوية — 25 سؤالًا</div>
+                </div>
+              </div>
+              <div class="ehb-right">
+                <div class="ehb-stat"><div class="en" id="g-answered">0</div><div class="el">أُجيب</div></div>
+                <div class="ehb-stat"><div class="en" style="color:var(--success);" id="g-correct">0</div><div class="el">صحيح</div></div>
+                <div class="ehb-stat"><div class="en" style="color:var(--danger);" id="g-wrong">0</div><div class="el">خاطئ</div></div>
+              </div>
+            </div>
+            <div class="sec-prog-bar-wrap">
+              <div class="spb-row"><span class="spb-label">التقدم في Grammar</span><span class="spb-count" id="g-prog-text">0 / 25</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="g-prog-bar" style="width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-pale));"></div></div>
+            </div>
+            <div id="grammar-questions"></div>
+            <div id="grammar-result"></div>
+          </div>
+
+          <!-- Reading Section -->
+          <div id="sec-reading" class="sec-area" style="display:none;">
+            <div class="exam-header-bar">
+              <div class="ehb-left">
+                <div class="ehb-icon icon-box-navy">📖</div>
+                <div>
+                  <div class="ehb-title">Reading Comprehension</div>
+                  <div class="ehb-sub">الفهم القرائي — 25 سؤالًا</div>
+                </div>
+              </div>
+              <div class="ehb-right">
+                <div class="ehb-stat"><div class="en" id="r-answered">0</div><div class="el">أُجيب</div></div>
+                <div class="ehb-stat"><div class="en" style="color:var(--success);" id="r-correct">0</div><div class="el">صحيح</div></div>
+                <div class="ehb-stat"><div class="en" style="color:var(--danger);" id="r-wrong">0</div><div class="el">خاطئ</div></div>
+              </div>
+            </div>
+            <div class="sec-prog-bar-wrap">
+              <div class="spb-row"><span class="spb-label">التقدم في Reading</span><span class="spb-count" id="r-prog-text">0 / 25</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="r-prog-bar" style="width:0%;background:linear-gradient(90deg,var(--info),#60a5fa);"></div></div>
+            </div>
+            <div id="reading-questions"></div>
+            <div id="reading-result"></div>
+          </div>
+
+          <!-- Vocabulary Section -->
+          <div id="sec-vocabulary" class="sec-area" style="display:none;">
+            <div class="exam-header-bar">
+              <div class="ehb-left">
+                <div class="ehb-icon icon-box-success">📝</div>
+                <div>
+                  <div class="ehb-title">Vocabulary in Context</div>
+                  <div class="ehb-sub">المفردات في السياق — 25 سؤالًا</div>
+                </div>
+              </div>
+              <div class="ehb-right">
+                <div class="ehb-stat"><div class="en" id="v-answered">0</div><div class="el">أُجيب</div></div>
+                <div class="ehb-stat"><div class="en" style="color:var(--success);" id="v-correct">0</div><div class="el">صحيح</div></div>
+                <div class="ehb-stat"><div class="en" style="color:var(--danger);" id="v-wrong">0</div><div class="el">خاطئ</div></div>
+              </div>
+            </div>
+            <div class="sec-prog-bar-wrap">
+              <div class="spb-row"><span class="spb-label">التقدم في Vocabulary</span><span class="spb-count" id="v-prog-text">0 / 25</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="v-prog-bar" style="width:0%;background:linear-gradient(90deg,var(--success),#4ade80);"></div></div>
+            </div>
+            <div id="vocabulary-questions"></div>
+            <div id="vocabulary-result"></div>
+          </div>
+
+          <!-- Listening Section -->
+          <div id="sec-listening" class="sec-area" style="display:none;">
+            <div class="exam-header-bar">
+              <div class="ehb-left">
+                <div class="ehb-icon icon-box-purple">🎧</div>
+                <div>
+                  <div class="ehb-title">Listening Comprehension</div>
+                  <div class="ehb-sub">مهارات الاستماع — 25 سؤالًا</div>
+                </div>
+              </div>
+              <div class="ehb-right">
+                <div class="ehb-stat"><div class="en" id="l-answered">0</div><div class="el">أُجيب</div></div>
+                <div class="ehb-stat"><div class="en" style="color:var(--success);" id="l-correct">0</div><div class="el">صحيح</div></div>
+                <div class="ehb-stat"><div class="en" style="color:var(--danger);" id="l-wrong">0</div><div class="el">خاطئ</div></div>
+              </div>
+            </div>
+            <div class="sec-prog-bar-wrap">
+              <div class="spb-row"><span class="spb-label">التقدم في Listening</span><span class="spb-count" id="l-prog-text">0 / 25</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="l-prog-bar" style="width:0%;background:linear-gradient(90deg,var(--purple),#c084fc);"></div></div>
+            </div>
+            <div id="listening-questions"></div>
+            <div id="listening-result"></div>
+          </div>
+
+          <!-- Final Result -->
+          <div id="final-result" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ══ SECTION COMPLETE MODAL ══ -->
+<div class="sec-complete-overlay" id="secCompleteModal" onclick="handleModalOverlayClick(event)">
+  <div class="sec-complete-box" id="secCompleteBox">
+    <!-- Close button (mobile) -->
+    <button onclick="closeModal()" aria-label="إغلاق" style="
+      position:absolute;top:12px;left:12px;
+      background:var(--glass2);border:1px solid var(--border);
+      border-radius:50%;width:32px;height:32px;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;color:var(--muted);font-size:0.9rem;
+      z-index:10;transition:all 0.2s;
+    " onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ══ QUESTION SHARE MODAL ══ -->
+<div class="q-share-modal" id="qShareModal">
+  <div class="q-share-box">
+    <div class="qsb-header">
+      <div class="qsb-title"><i class="fas fa-share-nodes" style="color:var(--gold)"></i> مشاركة السؤال</div>
+      <button class="qsb-close" onclick="closeShareModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div style="font-size:0.78rem;color:var(--muted);margin-bottom:12px;">
+      ﴿ وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى ﴾ — المائدة: 2 &nbsp;|&nbsp;
+      <em>"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ" — رواه مسلم</em>
+    </div>
+    <div class="qsb-text" id="qShareText"></div>
+    <div class="qsb-btns">
+      <button class="qsb-btn qsb-tg" onclick="shareQModalTg()"><i class="fab fa-telegram"></i> تيليجرام</button>
+      <button class="qsb-btn qsb-wa" onclick="shareQModalWa()"><i class="fab fa-whatsapp"></i> واتساب</button>
+      <button class="qsb-btn qsb-tw" onclick="shareQModalTw()"><i class="fab fa-twitter"></i> تويتر</button>
+      <button class="qsb-btn qsb-cp" onclick="shareQModalCopy()"><i class="fas fa-link"></i> نسخ الرابط</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COPY TOAST ══ -->
+<div class="copy-toast" id="copyToast">✅ تم النسخ!</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="images/logo.png" alt="أكاديمية عايد" class="footer-logo-img"/>
+          <div class="footer-logo-text">
+            <div class="footer-logo-title">أكاديمية عايد</div>
+            <div style="font-size:0.72rem;color:var(--muted)">AYED ACADEMY</div>
+          </div>
+        </div>
+        <p>منصة تعليمية متخصصة في تحضير اختبارات الكفاءة اللغوية STEP 2026.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">روابط سريعة</div>
+        <div class="footer-links">
+          <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+          <a href="summaries.html"><i class="fas fa-book-open"></i> الملخصات</a>
+          <a href="quiz.html"><i class="fas fa-pen-fancy"></i> الاختبار</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">تواصل معنا</div>
+        <div class="footer-links">
+          <a href="https://t.me/Ayed_Academy_2026" target="_blank"><i class="fab fa-telegram"></i> تيليجرام الأكاديمية</a>
+          <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank"><i class="fas fa-store"></i> تصفح المتجر</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 أكاديمية عايد — جميع الحقوق محفوظة</p>
+      <div class="footer-social">
+        <a href="https://t.me/Ayed_Academy_2026" target="_blank" class="social-btn" title="تيليجرام"><i class="fab fa-telegram"></i></a>
+        <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" class="social-btn" title="المتجر" style="color:var(--gold);"><i class="fas fa-store"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" aria-label="العودة للأعلى"><i class="fas fa-arrow-up"></i></button>
+
+<!-- ══ FLOATING AI ASSISTANT ══ -->
+<button class="ai-assistant-btn" id="aiAssistantBtn" onclick="toggleAIChat()" aria-label="المساعد الذكي">
+  <i class="fas fa-robot"></i>
+  <span class="ai-notif-badge" id="aiNotifBadge">!</span>
+</button>
+
+<div class="ai-chat-panel" id="aiChatPanel">
+  <div class="acp-header">
+    <div class="acp-avatar">🤖</div>
+    <div class="acp-info">
+      <div class="acp-name">مساعد عايد الذكي</div>
+      <div class="acp-status">● متاح دائمًا</div>
+    </div>
+    <button class="acp-close" onclick="toggleAIChat()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="acp-messages" id="aiMessages">
+    <div class="acp-msg bot">
+      <div class="bot-name">مساعد عايد</div>
+      أهلًا بك! 👋 أنا مساعدك الذكي في أكاديمية عايد. يمكنني مساعدتك في:<br><br>
+      📚 الملخصات التعليمية<br>
+      📝 الاختبار التجريبي<br>
+      🎓 اختيار الدورة المناسبة<br>
+      📩 التواصل مع الأكاديمية<br><br>
+      بماذا يمكنني مساعدتك؟
+    </div>
+  </div>
+  <div id="aiTyping" class="acp-typing" style="display:none">
+    <span style="font-size:0.74rem;color:var(--muted)">يكتب...</span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <div class="acp-quick-btns" id="aiQuickBtns">
+    <button class="acp-quick" onclick="aiQuickReply('start')">كيف أبدأ الاختبار؟</button>
+    <button class="acp-quick" onclick="aiQuickReply('sections')">ما هي أقسام STEP؟</button>
+    <button class="acp-quick" onclick="aiQuickReply('course')">أي دورة تناسبني؟</button>
+    <button class="acp-quick" onclick="aiQuickReply('contact')">كيف أتواصل مع الأكاديمية؟</button>
+    <button class="acp-quick" onclick="aiQuickReply('summaries')">أين الملخصات؟</button>
+    <button class="acp-quick" onclick="aiQuickReply('score')">ما نسبة النجاح في STEP؟</button>
+    <button class="acp-quick" onclick="aiQuickReply('tips')">نصائح للتحضير</button>
+    <button class="acp-quick" onclick="aiQuickReply('time')">كم وقت التحضير؟</button>
+  </div>
+  <div class="acp-input-row">
+    <input type="text" class="acp-input" id="aiInput" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendAIMsg()"/>
+    <button class="acp-send" onclick="sendAIMsg()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════
+   QUESTION BANK — 100 Questions
+════════════════════════════════════════════════ */
+const QUESTIONS = {
+grammar:[
+  {q:"By the time she arrived, they _____ the meeting.",opts:["had already finished","have already finished","already finished","will already finish"],ans:0,exp:"Past Perfect يُستخدم لحدث اكتمل قبل حدث آخر في الماضي. (had + past participle)"},
+  {q:"Neither the students nor the teacher _____ ready.",opts:["were","was","are","be"],ans:1,exp:"مع neither...nor يتبع الفعلُ أقربَ اسم. 'teacher' مفرد → was."},
+  {q:"She suggested _____ to the park.",opts:["to go","going","go","went"],ans:1,exp:"suggest يتبعه gerund (-ing) وليس infinitive."},
+  {q:"If I _____ more time yesterday, I would have studied.",opts:["had had","had","have had","would have"],ans:0,exp:"Third conditional: If + past perfect في جملة الشرط."},
+  {q:"The committee _____ reached a decision.",opts:["has","have","are","were"],ans:0,exp:"في الإنجليزية الأمريكية، الأسماء الجمعية كـcommittee تأخذ فعلًا مفردًا."},
+  {q:"The professor _____ teaches biology is brilliant.",opts:["which","whom","who","whose"],ans:2,exp:"who يُستخدم للأشخاص حين يكون الضمير فاعلًا في جملة الصلة."},
+  {q:"Which sentence uses the passive voice correctly?",opts:["The book was written by her.","The book written by her.","The book is write by her.","The book was write by her."],ans:0,exp:"المبني للمجهول: subject + to be + past participle + by + agent."},
+  {q:"_____ university I attended was excellent.",opts:["A","An","The","—"],ans:2,exp:"'The' يُستخدم لأنه يشير إلى جامعة محددة ومعروفة."},
+  {q:"You _____ consult a doctor if you feel unwell.",opts:["must","should","can","might"],ans:1,exp:"should يعبّر عن النصيحة والتوصية."},
+  {q:"Choose the correct sentence structure:",opts:["He asked me that what I was doing.","He asked me what I was doing.","He asked me what was I doing.","He asked what am I doing."],ans:1,exp:"في الأسئلة غير المباشرة: subject + verb (بدون قلب)."},
+  {q:"She has been studying English _____ five years.",opts:["since","for","ago","before"],ans:1,exp:"for تُستخدم مع فترة زمنية؛ since مع نقطة زمنية محددة."},
+  {q:"_____ water to 100°C and it boils.",opts:["Heat","To heat","Heating","Heated"],ans:0,exp:"الأمر + and + نتيجة. مثال: Heat water → it boils."},
+  {q:"Each of the students _____ to bring their ID.",opts:["need","needs","are needing","have needed"],ans:1,exp:"Each of يُعامل كمفرد → needs."},
+  {q:"Which is a correct conditional sentence?",opts:["If she studies, she will pass.","If she would study, she passes.","If she studied, she will pass.","If she will study, she passed."],ans:0,exp:"First conditional: If + present simple → will + base verb."},
+  {q:"By next June, she _____ her degree.",opts:["will complete","will have completed","would complete","completes"],ans:1,exp:"Future Perfect لحدث يكتمل قبل وقت مستقبلي محدد."},
+  {q:"Despite _____ tired, she continued working.",opts:["being","to be","been","be"],ans:0,exp:"بعد despite يأتي gerund (being)."},
+  {q:"Choose the correct sentence:",opts:["The informations are useful.","The information is useful.","The informations is useful.","The information are useful."],ans:1,exp:"information اسم غير معدود → فعل مفرد ولا جمع."},
+  {q:"Select the correct comparative:",opts:["She is more intelligent than her sister.","She is intelligenter than her sister.","She is most intelligent than her sister.","She is more intelligent then her sister."],ans:0,exp:"للصفات الطويلة (3 مقاطع+): more + adjective + than."},
+  {q:"I wish I _____ taller.",opts:["am","was","were","be"],ans:2,exp:"بعد I wish للواقع الحاضر غير الحقيقي: were لجميع الضمائر."},
+  {q:"He talked for hours without _____ a break.",opts:["take","to take","taking","taken"],ans:2,exp:"بعد without: gerund (-ing form)."},
+  {q:"She is interested _____ learning new languages.",opts:["in","at","for","on"],ans:0,exp:"interested in: تلازم لغوي صحيح."},
+  {q:"No sooner _____ he arrived than it started raining.",opts:["had","did","was","has"],ans:0,exp:"No sooner...than: يتطلب past perfect مع inversion."},
+  {q:"The report _____ by the manager tomorrow.",opts:["will review","will be reviewed","is reviewing","reviewed"],ans:1,exp:"Future passive: will + be + past participle."},
+  {q:"It is essential that every student _____ on time.",opts:["arrives","arrive","will arrive","arrived"],ans:1,exp:"بعد It is essential that: subjunctive (فعل مجرد)."},
+  {q:"_____ she worked hard, she didn't pass.",opts:["Despite","Although","In spite","Because"],ans:1,exp:"Although يقدم جملة كاملة. Despite/In spite of يتبعهما اسم أو gerund."},
+],
+reading:[
+  {passage:"Renewable energy sources such as solar and wind power are becoming increasingly important as the world seeks to reduce its dependence on fossil fuels. Unlike coal and oil, renewable sources produce little to no greenhouse gas emissions. However, challenges such as intermittency and high initial costs remain.",q:"What is the main idea of this passage?",opts:["Fossil fuels are better than renewables.","Renewable energy has both advantages and challenges.","Solar power is the only clean energy.","Wind power is too expensive."],ans:1,exp:"النص يناقش فوائد الطاقة المتجددة (لا انبعاثات) وتحدياتها (التقطّع والتكلفة)."},
+  {passage:"Studies show that reading for just 20 minutes a day can expose a child to over 1.8 million words per year. Children who read regularly show significantly higher vocabulary levels, stronger comprehension skills, and better academic performance overall.",q:"According to the passage, which skill is NOT mentioned as improved by reading?",opts:["Vocabulary","Comprehension","Academic performance","Writing style"],ans:3,exp:"النص يذكر المفردات والفهم والأداء الأكاديمي — لكن ليس أسلوب الكتابة."},
+  {passage:"The placebo effect occurs when a patient experiences real improvement in symptoms after receiving a treatment with no active ingredients. Researchers believe this happens because belief and expectation can trigger genuine physiological changes in the body.",q:"What causes the placebo effect according to the passage?",opts:["Strong medication","The body's natural recovery","Belief and expectation","Random chance"],ans:2,exp:"النص يقول صراحةً: 'belief and expectation can trigger genuine physiological changes'."},
+  {passage:"Urbanization has transformed landscapes globally. Cities now house more than half the world's population. While urban areas offer economic opportunities and access to services, they also generate pollution, traffic congestion, and social inequality.",q:"Which best describes the author's tone?",opts:["Purely positive","Purely negative","Balanced and objective","Sarcastic"],ans:2,exp:"النص يقدم الإيجابيات والسلبيات معًا → نبرة متوازنة وموضوعية."},
+  {passage:"The Amazon rainforest, often called the 'lungs of the Earth,' absorbs vast amounts of carbon dioxide and produces oxygen. Deforestation threatens this ecosystem, releasing stored carbon and accelerating climate change.",q:"What does 'lungs of the Earth' suggest about the Amazon?",opts:["It is the largest forest.","It produces carbon dioxide.","It plays a vital role in air quality and carbon absorption.","It is located underground."],ans:2,exp:"الاستعارة 'رئتا الأرض' تعني وظيفة التنفس: امتصاص CO₂ وإنتاج الأكسجين."},
+  {passage:"Sleep deprivation has significant consequences for cognitive function. Research indicates that adults who sleep fewer than 6 hours per night perform worse on memory, attention, and problem-solving tasks than those who sleep 7-9 hours.",q:"What can be inferred from the passage?",opts:["Everyone needs exactly 8 hours of sleep.","Sufficient sleep is linked to better cognitive performance.","Sleep deprivation only affects memory.","Scientists disagree about sleep requirements."],ans:1,exp:"النص يوحي بأن النوم الكافي (7-9 ساعات) يرتبط بأداء معرفي أفضل."},
+  {passage:"The term 'digital divide' refers to the gap between individuals who have access to modern information technology and those who do not. This disparity is particularly pronounced between developed and developing nations.",q:"What is the 'digital divide' primarily about?",opts:["The difference in internet speed.","Unequal access to technology.","Differences in technical skills only.","The gap between old and new technology."],ans:1,exp:"النص يعرّف 'الهوة الرقمية' بأنها الفجوة بين من يملك التقنية ومن لا يملكها."},
+  {passage:"Biodiversity refers to the variety of life on Earth. Scientists estimate that only 15% of all species have been identified. Biodiversity ensures ecosystem stability, provides resources for medicine, and supports food security worldwide.",q:"According to the passage, what percentage of species remain unidentified?",opts:["15%","50%","85%","65%"],ans:2,exp:"إذا حُدِّد 15% فقط، يبقى 85% غير معروف."},
+  {q:"Read the sentence and choose the best meaning:\n'The scientist's findings were met with considerable skepticism by her peers.'",opts:["Colleagues strongly accepted her findings.","Colleagues doubted her findings significantly.","Her findings were quickly proven wrong.","Her peers congratulated her."],ans:1,exp:"Skepticism = شك. Considerable = كبير. أي: زملاؤها شككوا في نتائجها بشكل كبير."},
+  {passage:"Microplastics — tiny plastic fragments less than 5mm — have been found in oceans, soil, drinking water, and even human blood. Their long-term health effects are still being studied, but scientists warn of potential disruptions to hormonal and immune systems.",q:"Which statement is best supported by the passage?",opts:["Microplastics are harmless.","Microplastics are only found in oceans.","Microplastics pose potential health risks.","Scientists have fully studied microplastic effects."],ans:2,exp:"النص يذكر 'اضطرابات محتملة في الهرمونات والمناعة' → مخاطر صحية محتملة."},
+  {passage:"The concept of emotional intelligence (EQ) refers to the ability to recognize, understand, and manage one's emotions. Research suggests that EQ is often a better predictor of success than traditional IQ in both personal and professional contexts.",q:"What does the passage suggest about EQ compared to IQ?",opts:["IQ is more important than EQ.","EQ and IQ are equally important.","EQ may predict success more effectively than IQ.","IQ is irrelevant in modern society."],ans:2,exp:"النص يقول EQ 'often a better predictor of success than traditional IQ'."},
+  {q:"Choose the option that best restates:\n'The proposal was unanimously rejected by the board.'",opts:["Some board members rejected the proposal.","The board accepted the proposal.","Every board member voted against the proposal.","The board postponed a decision."],ans:2,exp:"Unanimously = بالإجماع (الجميع). Rejected = رفض. أي: كل عضو صوّت ضد الاقتراح."},
+  {passage:"Automation and artificial intelligence are reshaping the labor market. While some jobs are being displaced, new roles in technology management and data analysis are emerging. Economists argue that historically, technological shifts have ultimately created more jobs than they eliminated.",q:"What is the author's overall view of automation's impact on employment?",opts:["Automation will cause permanent mass unemployment.","Automation will have no effect on jobs.","Automation may create new jobs even as it eliminates others.","Automation is only affecting manufacturing."],ans:2,exp:"النص يقدم نظرة متوازنة: وظائف تُستبدل وأخرى تنشأ."},
+  {q:"What does the underlined word most likely mean?\n'The treaty was a watershed moment in diplomatic history.'",opts:["Unimportant event","Turning point","Environmental agreement","Failed negotiation"],ans:1,exp:"Watershed moment = لحظة فارقة / نقطة تحول."},
+  {passage:"Cultural heritage encompasses the traditions, customs, artifacts, and knowledge passed down through generations. Preserving it is vital for maintaining identity and continuity, particularly facing rapid globalization.",q:"Which best describes the author's purpose?",opts:["To argue against globalization","To explain and emphasize the importance of cultural heritage","To describe traditions of a specific culture","To compare modern and ancient cultures"],ans:1,exp:"النص يشرح ماهية التراث الثقافي ويجادل بأهمية الحفاظ عليه."},
+  {q:"Choose the sentence that uses 'albeit' correctly:",opts:["She passed the exam, albeit with a low score.","Albeit she passed, but she was not happy.","She albeit passed the exam.","She passed albeit than expected."],ans:0,exp:"albeit = although وتقدم وصفًا تنازليًا: 'albeit with a low score' = رغم درجة منخفضة."},
+  {passage:"Social media has revolutionized communication but introduced challenges. Cyberbullying, misinformation, and addiction are growing concerns. Teens spending more than 3 hours daily on social media show higher rates of anxiety and depression.",q:"What problem is linked to excessive social media use in the passage?",opts:["Physical inactivity","Anxiety and depression","Poor academic grades","Reduced creativity"],ans:1,exp:"النص يربط مباشرةً بين 3+ ساعات يوميًا و'higher rates of anxiety and depression'."},
+  {q:"What is the most appropriate title for:\n'Rising sea levels, more frequent storms, and melting ice caps are increasingly threatening coastal communities around the world.'",opts:["Ocean Tourism Challenges","Climate Change's Impact on Coastlines","Benefits of Sea Level Rise","Storm Prediction Methods"],ans:1,exp:"كل التفاصيل (ارتفاع المياه، العواصف، ذوبان الجليد) تتعلق بتأثير تغير المناخ على السواحل."},
+  {passage:"Photosynthesis is the process by which plants convert sunlight, water, and carbon dioxide into glucose and oxygen. This process is fundamental to life on Earth, forming the base of most food chains.",q:"Based on the passage, what would happen if photosynthesis stopped?",opts:["Plants would grow faster.","The food chain would collapse and oxygen would decrease.","Carbon dioxide levels would drop.","Animals would adapt and survive."],ans:1,exp:"لأن التمثيل الضوئي يُشكّل قاعدة السلسلة الغذائية ويُنتج الأكسجين، توقفه سيتسبب في انهيار النظام البيئي."},
+  {q:"Choose the word closest in meaning to 'ephemeral' in academic context:",opts:["Lasting","Temporary","Important","Widespread"],ans:1,exp:"Ephemeral = عابر، مؤقت، لا يدوم."},
+  {passage:"The peer-review process involves experts evaluating a study's methodology, results, and conclusions before publication. Though time-consuming, this ensures the quality and credibility of published research.",q:"What is the primary purpose of peer review?",opts:["To speed up publication","To ensure research quality and credibility","To increase the number of publications","To reduce research costs"],ans:1,exp:"النص يقول الهدف: 'ensures the quality and credibility of published research'."},
+  {q:"What does 'paradigm shift' mean in context?\n'The discovery led to a paradigm shift in how scientists understood the universe.'",opts:["A minor change in understanding","A fundamental change in thinking or approach","A temporary confusion","A failed theory"],ans:1,exp:"Paradigm shift = تحوّل جذري في الافتراضات الأساسية لمجال علمي."},
+  {passage:"Language extinction is occurring at an alarming rate. A language dies every two weeks. When a language disappears, so does a unique way of experiencing the world, including knowledge of plants and cultural traditions.",q:"What is implied if a language goes extinct?",opts:["The people who speak it also disappear.","Unique cultural and environmental knowledge is lost.","The language can be revived easily.","It has no impact on science."],ans:1,exp:"النص: مع الانقراض تُفقد 'طرق فريدة لتجربة العالم، معرفة، وتقاليد'."},
+  {q:"Choose the option that best completes:\nThe research was _____ despite limited funding — the team produced groundbreaking results.",opts:["futile","significant","irrelevant","predictable"],ans:1,exp:"التناقض مع 'limited funding' والنتيجة الإيجابية يتطلب صفة إيجابية. significant = مهم."},
+  {q:"Based on the context, choose the best meaning of 'meticulous':\n'She was meticulous in her research, leaving no detail unchecked.'",opts:["Careless","Extremely careful and precise","Extremely fast","Generally thorough"],ans:1,exp:"Meticulous = دقيق جدًا، يهتم بأدق التفاصيل."},
+  {passage:"The concept of 'opportunity cost' refers to the value of the next-best alternative foregone when making a decision. Using land for parking means forgoing the opportunity to build housing or a park.",q:"What does the parking lot example illustrate?",opts:["The high cost of parking in cities","That parking lots are unprofitable","The opportunity cost of choosing one land use over another","The importance of urban planning"],ans:2,exp:"المثال يُوضح: اختيار موقف السيارات يعني التخلي عن الإسكان/الحديقة → تكلفة الفرصة البديلة."},
+],
+vocabulary:[
+  {q:"Choose the word closest in meaning:\n'The government implemented stringent regulations to control pollution.'",opts:["Lenient","Strict","Vague","Temporary"],ans:1,exp:"Stringent = صارم ومتطلّب."},
+  {q:"Select the best synonym for 'ubiquitous':\n'Smartphones have become ubiquitous in modern society.'",opts:["Rare","Outdated","Present everywhere","Expensive"],ans:2,exp:"Ubiquitous = موجود في كل مكان."},
+  {q:"What does 'curtail' mean in context?\n'The company decided to curtail spending due to the economic downturn.'",opts:["Increase","Redirect","Reduce or limit","Review"],ans:2,exp:"Curtail = تقليص، تحديد."},
+  {q:"Choose the antonym of 'benevolent':\n'The benevolent donor gave millions to charity.'",opts:["Generous","Malevolent","Indifferent","Wealthy"],ans:1,exp:"Benevolent = حسن النية. ضده Malevolent = سيء النية."},
+  {q:"Select the meaning of 'ambiguous':\n'The instructions were ambiguous, leaving students confused.'",opts:["Clear and direct","Open to multiple interpretations","Very detailed","Written poorly"],ans:1,exp:"Ambiguous = غامض، يحتمل أكثر من تفسير."},
+  {q:"What is the best meaning of 'volatile' in this context?\n'Oil prices have been volatile in recent months.'",opts:["Steadily rising","Unpredictably changing","Gradually falling","Internationally controlled"],ans:1,exp:"Volatile = متذبذب، يتغير بسرعة وبصورة غير متوقعة."},
+  {q:"Choose the word that best replaces 'mitigate':\n'The new policy aims to mitigate the effects of climate change.'",opts:["Worsen","Ignore","Reduce","Study"],ans:2,exp:"Mitigate = تخفيف، تقليل حدة."},
+  {q:"Select the best meaning of 'pragmatic':\n'She took a pragmatic approach to solving the problem.'",opts:["Idealistic","Based on theory","Practical and realistic","Emotional"],ans:2,exp:"Pragmatic = براغماتي، عملي وواقعي."},
+  {q:"What does 'proliferate' mean?\n'Social media platforms began to proliferate in the 2000s.'",opts:["Decline rapidly","Spread and increase rapidly","Change frequently","Lose popularity"],ans:1,exp:"Proliferate = ينتشر ويتكاثر بسرعة."},
+  {q:"Choose the correct meaning of 'alleviate':\n'Exercise can help alleviate stress.'",opts:["Increase","Make worse","Relieve or reduce","Ignore"],ans:2,exp:"Alleviate = يخفف، يُريح."},
+  {q:"Select the antonym of 'frugal':\n'He was known for his frugal lifestyle.'",opts:["Wasteful","Careful","Simple","Smart"],ans:0,exp:"Frugal = مقتصد. ضده Wasteful = مسرف."},
+  {q:"What does 'inevitable' mean?\n'Change is inevitable in a rapidly evolving industry.'",opts:["Unexpected","Avoidable","Certain to happen","Gradual"],ans:2,exp:"Inevitable = حتمي، لا مفر منه."},
+  {q:"Choose the best synonym for 'eloquent':\n'She gave an eloquent speech that moved the audience.'",opts:["Confusing","Well-expressed and persuasive","Loud and aggressive","Brief"],ans:1,exp:"Eloquent = بليغ، معبّر ومقنع."},
+  {q:"What does 'scrutinize' mean in context?\n'The committee decided to scrutinize all submitted applications.'",opts:["Quickly approve","Examine carefully","Reject automatically","Delay processing"],ans:1,exp:"Scrutinize = يفحص بتمعّن ودقة."},
+  {q:"Select the correct meaning of 'paramount':\n'Safety is of paramount importance in this facility.'",opts:["Secondary","Debatable","Most important","Temporary"],ans:2,exp:"Paramount = بالغ الأهمية، الأهم على الإطلاق."},
+  {q:"Choose the antonym of 'reticent':\n'The witness was surprisingly reticent about the event.'",opts:["Outspoken","Silent","Thoughtful","Confused"],ans:0,exp:"Reticent = متحفظ، قليل الكلام. ضده Outspoken = صريح، جريء."},
+  {q:"What does 'exacerbate' mean?\n'Pollution can exacerbate respiratory problems.'",opts:["Cure","Make worse","Prevent","Diagnose"],ans:1,exp:"Exacerbate = يُفاقم، يجعل الأمر أسوأ."},
+  {q:"Select the best meaning of 'corroborate':\n'The new evidence corroborated the scientist's theory.'",opts:["Challenged","Supported or confirmed","Replaced","Ignored"],ans:1,exp:"Corroborate = يُعزز، يُؤكد."},
+  {q:"Choose the meaning of 'tenacious':\n'Her tenacious pursuit of excellence led to great success.'",opts:["Reluctant","Half-hearted","Persistent and determined","Random"],ans:2,exp:"Tenacious = مثابر، متمسك بهدفه بإصرار."},
+  {q:"What does 'disparity' mean?\n'There is a significant disparity in income between the two regions.'",opts:["Similarity","Great difference","Minor difference","Equality"],ans:1,exp:"Disparity = تفاوت كبير، فجوة."},
+  {q:"Choose the correct meaning of 'lucid':\n'The professor gave a lucid explanation of the complex theory.'",opts:["Confusing","Extremely long","Clear and easy to understand","Highly technical"],ans:2,exp:"Lucid = واضح وسهل الفهم."},
+  {q:"Select the best synonym for 'incessant':\n'The incessant noise from the construction disturbed residents.'",opts:["Occasional","Never-ending","Loud","Unexpected"],ans:1,exp:"Incessant = متواصل، لا يتوقف."},
+  {q:"What does 'profound' mean in context?\n'The book had a profound impact on her worldview.'",opts:["Surface-level","Minor","Deep and intense","Temporary"],ans:2,exp:"Profound = عميق، بالغ الأثر."},
+  {q:"Choose the antonym of 'transparent':\n'The process should be transparent to all stakeholders.'",opts:["Clear","Open","Opaque","Simple"],ans:2,exp:"Transparent = شفاف. ضده Opaque = معتم، غير شفاف."},
+  {q:"Select the best meaning of 'fortify':\n'The army decided to fortify the border defenses.'",opts:["Weaken","Abandon","Strengthen","Review"],ans:2,exp:"Fortify = يُحصّن، يُقوّي."},
+],
+listening:[
+  {passage:"[محاكاة حوار] Professor: 'The deadline for the research paper has been moved to next Friday instead of this Wednesday. Please ensure your references are in APA format.' Student: 'Should we include at least ten sources?'\nProfessor: 'Yes, a minimum of ten peer-reviewed sources is required.'",q:"What change did the professor announce?",opts:["The paper format changed","The deadline was moved to next Friday","The minimum sources increased to fifteen","The class was cancelled"],ans:1,exp:"الأستاذ قال: 'the deadline has been moved to next Friday instead of this Wednesday'."},
+  {passage:"[محاضرة أكاديمية] 'Cognitive dissonance occurs when a person holds two contradictory beliefs simultaneously. This mental discomfort often motivates individuals to change one of their beliefs or find justification for both.'",q:"What does cognitive dissonance cause?",opts:["Mental comfort","Motivation to change beliefs","Stronger conviction","Memory loss"],ans:1,exp:"النص: التنافر المعرفي 'motivates individuals to change one of their beliefs'."},
+  {passage:"[إعلان] 'Attention students: The library will be closed this Saturday for maintenance. All study rooms can be booked through the online portal starting Monday. Late returns will incur a fine of two riyals per day.'",q:"Why will the library be closed on Saturday?",opts:["A special event","Staff holiday","Maintenance","System upgrade"],ans:2,exp:"الإعلان يقول صراحةً: 'for maintenance'."},
+  {passage:"[حوار] Student A: 'I can't decide whether to take the morning or afternoon STEP preparation course.' Student B: 'I heard the morning session has fewer students, so you get more attention from the instructor.' Student A: 'That's exactly what I need. I'll register for the morning one.'",q:"Why did Student A choose the morning session?",opts:["It is cheaper","It has better materials","It has fewer students for more instructor attention","It is closer to their home"],ans:2,exp:"اختار الطالب الصباح لأن 'fewer students means more attention from the instructor'."},
+  {passage:"[محاضرة] 'The Industrial Revolution, which began in Britain in the late 18th century, transformed manufacturing from hand production to machine-based processes. This shift fundamentally altered economic structures, social classes, and global trade patterns.'",q:"Where did the Industrial Revolution begin?",opts:["France","The United States","Germany","Britain"],ans:3,exp:"المحاضرة: 'began in Britain in the late 18th century'."},
+  {passage:"[مقابلة] Expert: 'Great leaders share three qualities: they communicate clearly, they inspire trust through consistency, and they remain adaptable when circumstances change unexpectedly.'",q:"Which quality is NOT mentioned by the expert?",opts:["Clear communication","Trust through consistency","Intelligence","Adaptability"],ans:2,exp:"الخبير ذكر: التواصل والثقة والمرونة — لكن ليس الذكاء."},
+  {passage:"[نشرة الطقس] 'Temperatures this week will range from 18°C to 28°C. Expect light rain on Tuesday and Wednesday. Thursday will see clear skies, making it ideal for outdoor activities. The weekend will be partly cloudy with no precipitation.'",q:"What is the best day for outdoor activities according to the report?",opts:["Tuesday","Wednesday","Thursday","Saturday"],ans:2,exp:"النشرة: 'Thursday will see clear skies, making it ideal for outdoor activities'."},
+  {passage:"[إعلان حرم جامعي] 'The graduation ceremony will be held in the main auditorium on March 15th at 10 AM. Tickets are limited to three per graduate. All guests must present a valid ID. Photography is allowed, but video recording requires prior permission.'",q:"How many tickets does each graduate receive?",opts:["Two","Three","Four","Five"],ans:1,exp:"الإعلان: 'tickets are limited to three per graduate'."},
+  {passage:"[محاضرة] 'Emotional intelligence, or EQ, includes four core components: self-awareness, self-management, social awareness, and relationship management. Unlike IQ, EQ can be developed and improved with practice.'",q:"What can be inferred about EQ compared to IQ?",opts:["EQ cannot be improved","EQ is fixed from birth","EQ is more developable than IQ","IQ and EQ are the same"],ans:2,exp:"النص: EQ 'can be developed and improved with practice' — أي قابل للتطوير أكثر من IQ."},
+  {passage:"[محاضرة تغذية] 'Research consistently shows that the Mediterranean diet, rich in olive oil, vegetables, whole grains, and lean protein, reduces the risk of heart disease by up to 30%. It also shows positive effects on cognitive function and longevity.'",q:"What does the Mediterranean diet reduce according to the lecture?",opts:["Blood pressure only","Risk of heart disease","Weight gain only","Risk of diabetes only"],ans:1,exp:"المحاضرة: يقلل من 'risk of heart disease by up to 30%'."},
+  {passage:"[حوار طالب-مرشد] Advisor: 'To qualify for the scholarship, you need a GPA of 3.5 or above, at least 40 volunteer hours, and one recommendation letter from a faculty member.' Student: 'I have the GPA and the volunteer hours, but I haven't asked for a recommendation yet.'",q:"What requirement does the student still need to fulfill?",opts:["GPA requirement","Volunteer hours","Recommendation letter","Application fee"],ans:2,exp:"الطالب يؤكد أن لديه GPA وساعات التطوع، لكن 'لم يطلب التوصية بعد'."},
+  {passage:"[بودكاست] 'Sustainable architecture integrates eco-friendly materials, renewable energy sources, and design principles that minimize environmental impact. Buildings designed this way not only reduce carbon emissions but also lower long-term operational costs.'",q:"According to the podcast, what is one economic benefit of sustainable architecture?",opts:["Higher resale value","Reduced construction time","Lower long-term operational costs","Increased government subsidies"],ans:2,exp:"البودكاست: 'lower long-term operational costs'."},
+  {passage:"[رسالة هاتفية] 'Hi, this is Dr. Khalid's office calling. Your appointment scheduled for Monday at 3 PM has been moved to Wednesday at 11 AM due to a schedule conflict. Please call us back to confirm or reschedule.'",q:"Why was the appointment changed?",opts:["Patient request","Doctor's vacation","Schedule conflict","Office maintenance"],ans:2,exp:"الرسالة: تم تغييره 'due to a schedule conflict'."},
+  {passage:"[محاضرة تاريخ] 'The Silk Road was not just a trade route for silk, but a vast network connecting East Asia, South Asia, Persia, East Africa, and Europe. It facilitated the exchange of goods, ideas, religions, and cultures for over a thousand years.'",q:"What was mainly exchanged along the Silk Road besides goods?",opts:["Military strategies","Ideas, religions, and cultures","Agricultural techniques only","Political systems"],ans:1,exp:"المحاضرة: 'exchange of goods, ideas, religions, and cultures'."},
+  {passage:"[راديو الحرم] 'The student council elections are this Thursday. Three candidates are running for president. Voting booths will be open from 9 AM to 5 PM in the student center. Results will be announced Friday evening on the official university website.'",q:"When will the election results be announced?",opts:["Thursday evening","Friday morning","Friday evening","Saturday morning"],ans:2,exp:"الراديو: 'results will be announced Friday evening'."},
+  {passage:"[وثائقي علمي] 'Ocean acidification occurs when carbon dioxide dissolves in seawater, forming carbonic acid. This decreases the pH of the ocean, threatening marine organisms with calcium carbonate shells, such as corals and mollusks.'",q:"What marine organisms are most threatened by ocean acidification?",opts:["Fish with scales","Organisms with calcium carbonate shells","Deep-sea creatures","All marine life equally"],ans:1,exp:"الوثائقي يذكر تحديدًا: 'marine organisms with calcium carbonate shells, such as corals and mollusks'."},
+  {passage:"[حديث مهني] 'Studies show that 70 to 80 percent of jobs are filled through personal connections rather than online job postings. Building genuine relationships is therefore essential for long-term career success.'",q:"According to the talk, what percentage of jobs are filled through networking?",opts:["30-40%","50-60%","70-80%","90-100%"],ans:2,exp:"الحديث: '70 to 80 percent of jobs are filled through personal connections'."},
+  {passage:"[ورشة عمل] 'Today's workshop covers three main areas: time management techniques, stress reduction strategies, and how to maintain work-life balance. We'll begin with the most requested topic, which is time management, and spend about 40 minutes on it.'",q:"Which topic will be covered first?",opts:["Stress reduction","Work-life balance","Goal setting","Time management"],ans:3,exp:"المتحدث: 'we'll begin with... time management'."},
+  {passage:"[حديث بيئي] 'Experts emphasize that reducing consumption is far more impactful than recycling. The 3Rs — Reduce, Reuse, Recycle — are listed in order of priority. Reducing has the greatest environmental benefit.'",q:"According to the talk, which R has the greatest environmental impact?",opts:["Recycle","Reuse","Reduce","All equally"],ans:2,exp:"المتحدث: 'Reducing what we consume has the greatest environmental benefit'."},
+  {passage:"[إعلان جامعي] 'The international student orientation will take place on September 3rd. Students are required to bring original documents including their passport, enrollment letter, and health insurance certificate. Housing assignments will be distributed at the event.'",q:"What will be distributed at the orientation?",opts:["Student ID cards","Class schedules","Housing assignments","Textbooks"],ans:2,exp:"الإعلان: 'housing assignments will be distributed at the event'."},
+  {passage:"[محاضرة أحياء] 'The human brain has approximately 86 billion neurons. Each neuron can form thousands of synaptic connections with other neurons. This complexity allows for the extraordinary range of human thought, emotion, and behavior.'",q:"What enables the complexity of human thought according to the lecture?",opts:["The size of the brain","The number of neurons and their many connections","Chemical reactions only","Evolutionary age of the brain"],ans:1,exp:"المحاضرة تشير إلى 'billions of neurons and their thousands of connections'."},
+  {passage:"[نشرة إخبارية] 'Scientists have discovered a new species of deep-sea fish that can survive in waters with almost no oxygen. The fish, found at depths exceeding 1,000 meters, has unique gill structures.'",q:"What makes this fish unique according to the report?",opts:["Its size","Its color","Its ability to survive with almost no oxygen","Its migration patterns"],ans:2,exp:"النشرة: 'unique gill structures that allow it to extract oxygen from near-anoxic environments'."},
+  {passage:"[بودكاست تعلم اللغات] 'Research suggests that the optimal time to learn a second language is during early childhood. However, adults can still achieve high proficiency, especially with consistent practice and immersion.'",q:"What does the podcast imply about adult language learning?",opts:["It is impossible after childhood","It is just as easy as childhood learning","It is challenging but achievable with effort","Adults learn faster than children"],ans:2,exp:"البودكاست: البالغون 'can still achieve high proficiency... with consistent practice' — أي ممكن لكن يتطلب جهدًا."},
+  {passage:"[دليل متحف صوتي] 'This painting, completed in 1889, depicts the view from the artist's window at the Saint-Paul-de-Mausole asylum in southern France. The swirling brushstrokes and vivid blues and yellows became the signature style of the artist.'",q:"Where was this painting created?",opts:["Paris","Northern France","Saint-Paul-de-Mausole asylum","Amsterdam"],ans:2,exp:"الدليل: 'from the artist's window at the Saint-Paul-de-Mausole asylum in southern France'."},
+  {passage:"[ندوة أكاديمية] 'Confirmation bias is the tendency to search for, interpret, and recall information in a way that confirms one's pre-existing beliefs. This can significantly impair scientific thinking and rational decision-making if not actively countered.'",q:"What is one effect of confirmation bias mentioned in the seminar?",opts:["Improved creativity","Enhanced memory","Impaired scientific thinking","Stronger decision-making"],ans:2,exp:"الندوة: 'can significantly impair scientific thinking and rational decision-making'."},
+]
+};
+
+/* ════════════════════════
+   STATE
+════════════════════════ */
+const state = {
+  current: 'grammar',
+  answers: {grammar:{}, reading:{}, vocabulary:{}, listening:{}},
+  scores:  {grammar:0, reading:0, vocabulary:0, listening:0},
+  done:    {grammar:false, reading:false, vocabulary:false, listening:false},
+  startTime: null,
+  timerInterval: null,
+  startSection: 'grammar'
+};
+const sections = ['grammar','reading','vocabulary','listening'];
+const secColors = {
+  grammar:  {bar:'linear-gradient(90deg,var(--gold),var(--gold-pale))', color:'var(--gold)', icon:'✏️'},
+  reading:  {bar:'linear-gradient(90deg,var(--info),#60a5fa)', color:'var(--info)', icon:'📖'},
+  vocabulary:{bar:'linear-gradient(90deg,var(--success),#4ade80)', color:'var(--success)', icon:'📝'},
+  listening:{bar:'linear-gradient(90deg,var(--purple),#c084fc)', color:'var(--purple)', icon:'🎧'}
+};
+
+/* ════════════════════════
+   START SCREEN
+════════════════════════ */
+function selectStartSection(sec, btn) {
+  document.querySelectorAll('.sec-select-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.startSection = sec;
+}
+
+/* current question index per section */
+const state_qIdx = {grammar:0, reading:0, vocabulary:0, listening:0};
+
+function startExam() {
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('examArea').style.display = 'block';
+  state.startTime = Date.now();
+  startTimer();
+  goSection(state.startSection);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ════════════════════════
+   BUILD SINGLE QUESTION
+════════════════════════ */
+function buildQuestion(sec, idx) {
+  const container = document.getElementById(sec + '-questions');
+  container.innerHTML = '';
+
+  const q = QUESTIONS[sec][idx];
+  const total = QUESTIONS[sec].length;
+
+  // Progress dots row
+  const dots = QUESTIONS[sec].map((_,i) => {
+    let cls = 'qdot';
+    if (state.answers[sec][i] !== undefined)
+      cls += state.answers[sec][i] === QUESTIONS[sec][i].ans ? ' qdot-ok' : ' qdot-err';
+    else if (i === idx) cls += ' qdot-cur';
+    return `<span class="${cls}"></span>`;
+  }).join('');
+
+  let passageHTML = '';
+  if (q.passage) {
+    passageHTML = `<div class="passage-lems"><p>${q.passage.replace(/\n/g,'<br>')}</p></div>`;
+  }
+
+  const optsHTML = q.opts.map((opt, oi) => `
+    <button class="opt-lems" id="opt-${sec}-${idx}-${oi}"
+      onclick="selectAnswer('${sec}',${idx},${oi})">
+      <span class="ol-letter">${['A','B','C','D'][oi]}</span>
+      <span class="ol-text">${opt}</span>
+      <span class="ol-indicator"></span>
+    </button>`).join('');
+
+  container.innerHTML = `
+    <div class="sq-progress-row">
+      <span class="sq-counter">سؤال <strong>${idx+1}</strong> / ${total}</span>
+      <div class="sq-dots">${dots}</div>
+      <button class="q-share-icon" onclick="shareQuestion('${sec}',${idx})" title="مشاركة السؤال" style="margin-right:auto">
+        <i class="fas fa-share-alt"></i>
+      </button>
+    </div>
+    <div class="sq-prog-bar-wrap">
+      <div class="sq-prog-bar-fill" style="width:${Math.round(idx/total*100)}%"></div>
+    </div>
+    <div class="lems-q-card" id="q-${sec}-${idx}" style="margin-bottom:0;animation:fadeUp 0.35s ease;">
+      ${passageHTML}
+      <div class="q-body">
+        <div class="q-text-lems">${q.q.replace(/\n/g,'<br>')}</div>
+        <div class="options-lems">${optsHTML}</div>
+        <div class="exp-lems" id="exp-${sec}-${idx}"></div>
+      </div>
+    </div>
+    <div class="sq-nav-row" id="sq-nav-${sec}-${idx}" style="display:none;">
+      ${idx + 1 < total
+        ? `<button class="sq-next-btn" onclick="nextQuestion('${sec}',${idx+1})">
+             التالي — سؤال ${idx+2} <i class="fas fa-arrow-left"></i>
+           </button>`
+        : `<button class="sq-next-btn sq-finish-btn" onclick="finishSection('${sec}')">
+             <i class="fas fa-flag-checkered"></i> إنهاء ${secName(sec)} وعرض نتيجتي
+           </button>`
+      }
+    </div>
+  `;
+}
+
+function nextQuestion(sec, idx) {
+  state_qIdx[sec] = idx;
+  buildQuestion(sec, idx);
+  window.scrollTo({top: document.getElementById('examArea').offsetTop - 80, behavior:'smooth'});
+}
+
+function finishSection(sec) {
+  // mark remaining as done (edge-case guard)
+  checkSectionComplete(sec);
+}
+
+/* ════════════════════════
+   ANSWER HANDLER
+════════════════════════ */
+function selectAnswer(sec, idx, chosen) {
+  if (state.answers[sec][idx] !== undefined) return;
+  state.answers[sec][idx] = chosen;
+
+  const q = QUESTIONS[sec][idx];
+  const isCorrect = chosen === q.ans;
+  if (isCorrect) state.scores[sec]++;
+
+  // Style options
+  for (let i = 0; i < q.opts.length; i++) {
+    const btn = document.getElementById(`opt-${sec}-${idx}-${i}`);
+    if (!btn) continue;
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add('opt-correct');
+    else if (i === chosen && !isCorrect) btn.classList.add('opt-wrong');
+  }
+
+  // Show explanation
+  const expEl = document.getElementById(`exp-${sec}-${idx}`);
+  expEl.classList.add('show', isCorrect ? 'exp-correct' : 'exp-wrong');
+  expEl.innerHTML = `
+    <span class="exp-icon">${isCorrect ? '✅' : '❌'}</span>
+    <span><strong>${isCorrect ? 'إجابة صحيحة!' : 'إجابة خاطئة.'}</strong> ${q.exp}</span>
+  `;
+
+  // Mark card
+  const card = document.getElementById(`q-${sec}-${idx}`);
+  if(card) card.classList.add('answered', isCorrect ? 'correct-card' : 'wrong-card');
+
+  // Show next button after short delay
+  setTimeout(() => {
+    const nav = document.getElementById(`sq-nav-${sec}-${idx}`);
+    if (nav) { nav.style.display = 'flex'; nav.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  }, 700);
+
+  updateProgress(sec);
+}
+
+/* ════════════════════════
+   PROGRESS
+════════════════════════ */
+function updateProgress(sec) {
+  const answered = Object.keys(state.answers[sec]).length;
+  const correct = state.scores[sec];
+  const wrong = answered - correct;
+  const pct = Math.round(answered / 25 * 100);
+  const p = sec[0];
+
+  const aEl = document.getElementById(`${p}-answered`);
+  const cEl = document.getElementById(`${p}-correct`);
+  const wEl = document.getElementById(`${p}-wrong`);
+  const ptEl = document.getElementById(`${p}-prog-text`);
+  const pbEl = document.getElementById(`${p}-prog-bar`);
+  if(aEl) aEl.textContent = answered;
+  if(cEl) cEl.textContent = correct;
+  if(wEl) wEl.textContent = wrong;
+  if(ptEl) ptEl.textContent = `${answered} / 25`;
+  if(pbEl) pbEl.style.width = pct + '%';
+
+  // Panel
+  const lpEl = document.getElementById(`lprog-${sec}`);
+  const lbEl = document.getElementById(`lbar-${sec}`);
+  const lsEl = document.getElementById(`lscore-${sec}`);
+  if(lpEl) lpEl.textContent = `${answered} / 25`;
+  if(lbEl) lbEl.style.width = pct + '%';
+  if(answered > 0 && lsEl) lsEl.textContent = `${correct}/${answered}`;
+
+  // Overall
+  const total = sections.reduce((s,x)=>s+Object.keys(state.answers[x]).length,0);
+  const opEl = document.getElementById('overallProgress');
+  const obEl = document.getElementById('overallBar');
+  const mpEl = document.getElementById('mobileProgress');
+  const mtEl = document.getElementById('mobileTimer');
+  if(opEl) opEl.textContent = `${total} / 100`;
+  if(obEl) obEl.style.width = total + '%';
+  if(mpEl) mpEl.textContent = `${total}/100`;
+  if(mtEl) mtEl.textContent = document.getElementById('timerDisplay').textContent;
+
+  // Update qmap
+  updateQuestionMap(sec);
+}
+
+/* ════════════════════════
+   QUESTION MAP (panel mini-dots)
+════════════════════════ */
+function updateQuestionMap(sec) {
+  const grid = document.getElementById('qmap-grid');
+  if (!grid) return;
+  document.getElementById('qmap-sec-label').textContent = `تقدّم ${secName(sec)}`;
+  grid.innerHTML = '';
+  QUESTIONS[sec].forEach((q, i) => {
+    const cell = document.createElement('div');
+    cell.className = 'qm-cell';
+    cell.textContent = i+1;
+    if (state.answers[sec][i] !== undefined) {
+      cell.classList.add(state.answers[sec][i] === q.ans ? 'answered-correct' : 'answered-wrong');
+    } else if (i === state_qIdx[sec]) {
+      cell.classList.add('qm-current');
+    }
+    cell.onclick = () => nextQuestion(sec, i);
+    grid.appendChild(cell);
+  });
+}
+
+/* ════════════════════════
+   SECTION COMPLETE
+════════════════════════ */
+function checkSectionComplete(sec) {
+  if (Object.keys(state.answers[sec]).length < 25) return;
+  if (state.done[sec]) return;
+  state.done[sec] = true;
+  document.getElementById(`lpbtn-${sec}`).classList.add('done');
+  setTimeout(() => showSectionModal(sec), 400);
+}
+
+const quranBySection = {
+  grammar: {
+    text: "﴿ وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا ﴾",
+    ref: "سورة الإسراء — الآية 85",
+    hadith: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ — رواه مسلم"
+  },
+  reading: {
+    text: "﴿ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴾",
+    ref: "سورة العلق — الآية 1",
+    hadith: "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ — رواه ابن ماجه"
+  },
+  vocabulary: {
+    text: "﴿ يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴾",
+    ref: "سورة المجادلة — الآية 11",
+    hadith: "إنَّ اللهَ وملائكتَه وأهلَ السماواتِ والأرضِ حتى النملةَ في جُحْرِها وحتى الحوتَ ليُصلُّونَ على مُعَلِّمِ الناسِ الخيرَ — رواه الترمذي"
+  },
+  listening: {
+    text: "﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾",
+    ref: "سورة طه — الآية 114",
+    hadith: "مَنْ خَرَجَ فِي طَلَبِ الْعِلْمِ فَهُوَ فِي سَبِيلِ اللَّهِ حَتَّى يَرْجِعَ — رواه الترمذي"
+  }
+}
+const shareQuran = {
+  text: "﴿ وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى ﴾",
+  ref: "سورة المائدة — الآية 2",
+  hadith: "مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ — رواه مسلم"
+};
+function showSectionModal(sec) {
+  const score = state.scores[sec];
+  const pct   = Math.round(score / 25 * 100);
+  const qData = quranBySection[sec];
+
+  /* ── Grade & colors ── */
+  let grade, msg, color, ringColor;
+  if (pct >= 80) {
+    grade = '🏆 ممتاز!';
+    msg = `أداء رائع في قسم ${secName(sec)}! نتيجتك ${pct}% تعكس تمكّنًا حقيقيًا. استمر على هذا المستوى 💪`;
+    color = 'var(--success)';  ringColor = 'rgba(34,197,94,0.15)';
+  } else if (pct >= 60) {
+    grade = '👍 جيد';
+    msg = `أداء جيد في قسم ${secName(sec)}! نتيجتك ${pct}% — هناك مساحة للتطوير، راجع الملخصات وستتحسن كثيرًا.`;
+    color = 'var(--gold)';     ringColor = 'rgba(247,174,27,0.12)';
+  } else {
+    grade = '📚 يحتاج تقوية';
+    msg = `نتيجتك في قسم ${secName(sec)} هي ${pct}% — لا تقلق! بالخطة الصحيحة والدورة المناسبة ستتقدم بسرعة مذهلة 🚀`;
+    color = 'var(--danger)';   ringColor = 'rgba(239,68,68,0.1)';
+  }
+
+  /* ── Section navigation data ── */
+  const nextSecIdx = sections.indexOf(sec) + 1;
+  const hasNext    = nextSecIdx < sections.length;
+  const nextSec    = hasNext ? sections[nextSecIdx] : null;
+  const doneCount  = sections.filter(s => state.done[s]).length;
+  const remaining  = sections.filter(s => !state.done[s] && s !== sec);
+  const allDone    = doneCount === sections.length;
+
+  /* ── Share text ── */
+  const shareText = encodeURIComponent(
+    `✅ أتممت قسم ${secName(sec)} في اختبار STEP 2026 — أكاديمية عايد\n` +
+    `نتيجتي: ${score}/25 (${pct}%)\n\n` +
+    `جرّب الاختبار مجانًا 👉 ${window.location.href.split('?')[0]}`
+  );
+
+  /* ── Remaining sections buttons ── */
+  const secIcons = {grammar:'✏️', reading:'📖', vocabulary:'📝', listening:'🎧'};
+  const remBtns = remaining.map(s =>
+    `<button class="rsb-btn" onclick="closeModal();goSection('${s}')">
+       ${secIcons[s]} ${secName(s)}
+       <i class="fas fa-arrow-left" style="font-size:0.7rem"></i>
+     </button>`
+  ).join('');
+
+  /* ── Progress summary ── */
+  const doneNames = sections.filter(s => state.done[s]).map(s => secName(s)).join('، ');
+
+  document.getElementById('secCompleteBox').innerHTML = `
+    <!-- Close button -->
+    <button onclick="closeModal()" aria-label="إغلاق" style="
+      position:absolute;top:10px;left:10px;
+      background:var(--glass2);border:1px solid var(--border);
+      border-radius:50%;width:30px;height:30px;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;color:var(--muted);font-size:0.82rem;z-index:10;
+    "><i class="fas fa-times"></i></button>
+
+    <!-- Score Circle -->
+    <div class="sec-circle-wrap">
+      <div class="sec-score-circle" style="border-color:${color};box-shadow:0 0 40px ${ringColor};">
+        <div class="sec-circle-pct" style="color:${color};">${pct}%</div>
+        <div class="sec-circle-label">${score} / 25</div>
+      </div>
+    </div>
+    <div class="sec-grade">${grade}</div>
+    <p class="sec-msg">${msg}</p>
+
+    <!-- Stats pills -->
+    <div class="sec-stats-row">
+      <div class="sec-stat-pill">
+        <div class="sn" style="color:var(--success);">${score}</div>
+        <div class="sl">✅ صحيح</div>
+      </div>
+      <div class="sec-stat-pill">
+        <div class="sn" style="color:var(--danger);">${25 - score}</div>
+        <div class="sl">❌ خاطئ</div>
+      </div>
+      <div class="sec-stat-pill">
+        <div class="sn" style="color:var(--gold);">${pct}%</div>
+        <div class="sl">📊 النسبة</div>
+      </div>
+      <div class="sec-stat-pill">
+        <div class="sn" style="color:var(--info);">${doneCount}/4</div>
+        <div class="sl">🏁 الأقسام</div>
+      </div>
+    </div>
+
+    <!-- Quran / Hadith -->
+    <div class="modal-quran">
+      <div class="mq-text">${qData.text}</div>
+      <div class="mq-ref">${qData.ref}</div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <div class="mq-text" style="font-size:0.88rem;color:var(--muted);">${qData.hadith}</div>
+      </div>
+    </div>
+
+    <!-- Share result -->
+    <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px;">
+      <i class="fas fa-share-alt" style="color:var(--gold)"></i> شارك نتيجتك مع أصدقائك
+    </div>
+    <div class="modal-share-btns">
+      <button class="msb msb-tg" onclick="shareOnTelegram('${shareText}')"><i class="fab fa-telegram"></i> تيليجرام</button>
+      <button class="msb msb-wa" onclick="shareOnWhatsapp('${shareText}')"><i class="fab fa-whatsapp"></i> واتساب</button>
+      <button class="msb msb-tw" onclick="shareOnTwitter('${shareText}')"><i class="fab fa-twitter"></i> تويتر</button>
+      <button class="msb msb-cp" onclick="copyShareLink()"><i class="fas fa-link"></i> نسخ الرابط</button>
+    </div>
+
+    <!-- ════ COMPLETE SECTIONS REMINDER (shown when not all done) ════ -->
+    ${!allDone ? `
+    <div class="sec-alert-block">
+      <div class="sab-icon">🎯</div>
+      <div class="sab-body">
+        <div class="sab-title">أكمل الأقسام المتبقية لتحصل على خطتك المثالية!</div>
+        <p class="sab-desc">
+          عند إنهاء جميع الأقسام الأربعة ستحصل على
+          <strong>خطة مذاكرة شخصية مخصّصة لمستواك</strong>
+          و<strong>الدورة المناسبة تمامًا</strong> التي تحسّن نتيجتك في STEP 2026 🚀
+        </p>
+        ${remaining.length > 0 ? `
+        <div class="sab-rem-label">▸ الأقسام المتبقية — انقر للانتقال مباشرة:</div>
+        <div class="rsb-grid">${remBtns}</div>` : ''}
+      </div>
+    </div>` : `
+    <div class="sec-alert-block" style="border-color:rgba(34,197,94,0.3);background:linear-gradient(135deg,rgba(34,197,94,0.07),rgba(15,53,92,0.4));">
+      <div class="sab-icon">🎉</div>
+      <div class="sab-body">
+        <div class="sab-title" style="color:var(--success);">أنهيت جميع الأقسام! النتيجة الكلية جاهزة 🏆</div>
+        <p class="sab-desc">يمكنك الآن الاطلاع على خطة المذاكرة الشخصية والدورة الموصى بها لمستواك.</p>
+      </div>
+    </div>`}
+
+    <!-- ════ PRIMARY ACTION BUTTONS ════ -->
+    <div class="modal-actions" style="margin-top:20px;flex-direction:column;align-items:stretch;gap:10px;">
+      ${allDone
+        ? `<button class="btn-next-sec" onclick="closeModal();buildFinalResult()" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;padding:15px 28px;border-radius:50px;font-family:var(--font);font-weight:900;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;animation:finishPulse 2s ease-in-out infinite;">
+             <i class="fas fa-trophy"></i> 🎉 عرض النتيجة الكلية وخطة المذاكرة
+           </button>`
+        : hasNext
+          ? `<button class="btn-next-sec" onclick="closeModal();goSection('${nextSec}')" style="background:linear-gradient(135deg,#F7AE1B,#d4920f);color:#000;border:none;padding:15px 28px;border-radius:50px;font-family:var(--font);font-weight:900;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;animation:nextSecPulse 2s ease-in-out infinite;">
+               <i class="fas fa-arrow-left"></i> انتقل للقسم التالي — ${secName(nextSec)}
+             </button>`
+          : `<button class="btn-next-sec" onclick="closeModal();buildFinalResult()" style="background:linear-gradient(135deg,#F7AE1B,#d4920f);color:#000;border:none;padding:15px 28px;border-radius:50px;font-family:var(--font);font-weight:900;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;animation:nextSecPulse 2s ease-in-out infinite;">
+               <i class="fas fa-flag-checkered"></i> عرض النتيجة الكلية
+             </button>`
+      }
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        ${!allDone && remaining.length > 0 ? remaining.slice(0,3).map(s =>
+          `<button onclick="closeModal();goSection('${s}')" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:50px;font-family:var(--font);font-weight:800;font-size:0.8rem;border:1.5px solid var(--border2);background:var(--glass2);color:var(--text);cursor:pointer;transition:all 0.25s;">
+             ${secIcons[s]} ${secName(s)}
+           </button>`
+        ).join('') : ''}
+        <button class="btn btn-outline" onclick="closeModal()" style="flex:0 0 auto;">
+          <i class="fas fa-eye"></i> مراجعة إجاباتي
+        </button>
+      </div>
+    </div>
+  `;
+
+  const overlay = document.getElementById('secCompleteModal');
+  overlay.classList.add('open');
+  // Scroll overlay itself to top (important on mobile)
+  overlay.scrollTop = 0;
+  // Also prevent body scroll while modal is open
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('secCompleteModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* Close modal when clicking backdrop (outside the box) */
+function handleModalOverlayClick(e) {
+  if (e.target === document.getElementById('secCompleteModal')) closeModal();
+}
+
+/* ════════════════════════
+   FINAL RESULT
+════════════════════════ */
+function buildFinalResult() {
+  const total = sections.reduce((s,x)=>s+state.scores[x],0);
+  const pct = total; // out of 100
+
+  let grade, msg, color;
+  if      (pct >= 85) { grade='🏆 ممتاز جدًا — أنت جاهز!';       msg=`نتيجتك ${pct}/100 تعكس استعدادًا قويًا جدًا. أنت مرشح للنجاح في STEP 2026 بامتياز 🌟`;    color='#22c55e'; }
+  else if (pct >= 70) { grade='👍 جيد جدًا — قريب من الهدف';      msg=`نتيجتك ${pct}/100 رائعة! بتدريب إضافي مع الدورة المناسبة ستصل للقمة بكل تأكيد.`;     color='#F7AE1B'; }
+  else if (pct >= 55) { grade='📖 متوسط — قابل للتطوير';           msg=`نتيجتك ${pct}/100 تشير لوجود ثغرات يمكن معالجتها. الدورة الصحيحة ستغيّر مسارك.`;     color='#f59e0b'; }
+  else                { grade='📚 تحتاج تأسيس قوي';                msg=`نتيجتك ${pct}/100 — مبدأ رحلة التحسين تبدأ الآن! الدورة الشاملة ستبني أساسك بثبات.`; color='#ef4444'; }
+
+  sections.forEach(s => { document.getElementById(`sec-${s}`).style.display = 'none'; });
+  const fr = document.getElementById('final-result');
+  fr.style.display = 'block';
+
+  /* ────── Section breakdown rows ────── */
+  const bdEl = sections.map(sec => {
+    const sc = state.scores[sec];
+    const sp = Math.round(sc/25*100);
+    const c  = secColors[sec].color;
+    const gradeTag = sp>=80
+      ? `<span class="frt-grade" style="background:rgba(34,197,94,0.15);color:var(--success);">ممتاز</span>`
+      : sp>=60
+        ? `<span class="frt-grade" style="background:rgba(247,174,27,0.15);color:var(--gold);">جيد</span>`
+        : `<span class="frt-grade" style="background:rgba(239,68,68,0.1);color:var(--danger);">يحتاج تقوية</span>`;
+    return `
+    <div class="frt-row">
+      <div class="frt-icon">${secColors[sec].icon}</div>
+      <div class="frt-name">${secName(sec)}</div>
+      ${gradeTag}
+      <div class="frt-score" style="color:${c};">${sc}/25</div>
+      <div class="frt-bar-wrap"><div class="frt-bar"><div class="frt-bar-fill" style="width:${sp}%;background:${c};"></div></div></div>
+    </div>`;
+  }).join('');
+
+  /* ────── Section breakdown cards ────── */
+  const bdCards = sections.map(sec => {
+    const sc = state.scores[sec]; const sp = Math.round(sc/25*100);
+    const c  = secColors[sec].color; const b = secColors[sec].bar;
+    return `
+    <div class="fr-sec-card" style="border-color:${c}22;">
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:${b};"></div>
+      <div class="fr-sec-icon">${secColors[sec].icon}</div>
+      <div class="fr-sec-name">${secName(sec)}</div>
+      <div class="fr-sec-score" style="color:${c};">${sc}<span style="font-size:1rem;color:var(--muted);">/25</span></div>
+      <div class="fr-sec-pct">${sp}%</div>
+      <div class="fr-sec-mini-bar" style="background:${b};"></div>
+    </div>`;
+  }).join('');
+
+  /* ────── Courses data ────── */
+  const allCourses = {
+    /* === FEATURED: دورة المميزة (PRIMARY FOCUS) === */
+    featured: {
+      id: 'featured',
+      name: 'دورة STEP المميزة',
+      subtitle: 'بنسختها الحديثة لاختبار كفايات اللغة الإنجليزية STEP 2026',
+      emoji: '⭐',
+      badge: '🔥 الأفضل والأشهر — يُنصح بها لجميع المستويات',
+      goal: 'هدفك درجة عالية +90… فهنا البداية الصح!',
+      price: '249', orig: '749', save: '500', pct: '67',
+      tag: 'خصم استثنائي 67%',
+      highlight: true,
+      features: [
+        'تأهيل شامل من الصفر حتى الاحتراف',
+        'أحدث نسخة مُحدَّثة لاختبار 2026',
+        'استراتيجيات حصرية لرفع الدرجة',
+        'تدريبات مكثفة + نماذج حقيقية',
+        'متابعة شخصية من فريق الأكاديمية',
+        'ضمان تحسّن الدرجة أو استرداد المبلغ'
+      ]
+    },
+    /* === دورة المكثفة === */
+    intensive: {
+      id: 'intensive',
+      name: 'دورة STEP المكثفة',
+      subtitle: 'تحديث 2026',
+      emoji: '⚡',
+      badge: '⏰ مثالية لضيق الوقت',
+      goal: 'مثالية إذا وقتك ضيق وتحتاج نتيجة سريعة قبل الاختبار.',
+      price: '199', orig: '549', save: '350', pct: '64',
+      tag: 'خصم 64%',
+      highlight: false,
+      features: [
+        'مراجعة مكثفة في وقت قصير',
+        'تركيز على أهم المحاور',
+        'نماذج اختبار تجريبية',
+        'استراتيجيات سرعة الإجابة'
+      ]
+    },
+    /* === دورة الشاملة === */
+    comprehensive: {
+      id: 'comprehensive',
+      name: 'دورة STEP الشاملة',
+      subtitle: 'تحديث 2026',
+      emoji: '📚',
+      badge: '🏗️ لبناء أساس متين',
+      goal: 'مناسبة لمن يريد بناء أساس قوي ومراجعة خطوة بخطوة.',
+      price: '149', orig: '399', save: '250', pct: '63',
+      tag: 'خصم 63%',
+      highlight: false,
+      features: [
+        'شرح شامل لكل محاور STEP',
+        'بناء الأساس اللغوي القوي',
+        'تدريبات تدريجية خطوة بخطوة',
+        'مراجعة جميع الأقسام'
+      ]
+    }
+  };
+
+  /* Choose recommended course based on score */
+  let recCourseId;
+  if      (pct >= 80) recCourseId = 'featured';    // High scorers → المميزة (to reach +90)
+  else if (pct >= 60) recCourseId = 'intensive';   // Medium → المكثفة
+  else                recCourseId = 'comprehensive'; // Low → الشاملة
+
+  const rd = allCourses[recCourseId];
+
+  /* ────── Study plan ────── */
+  const planLevel = pct>=80 ? 'advanced' : pct>=60 ? 'intermediate' : 'foundation';
+  const planData  = buildStudyPlanHTML(planLevel);
+
+  /* ────── Share text ────── */
+  const shareMsg = encodeURIComponent(
+    `أتممت اختبار STEP 2026 التجريبي من أكاديمية عايد ✅\n` +
+    `نتيجتي الكلية: ${pct}/100\n\n` +
+    `✏️ Grammar: ${state.scores.grammar}/25\n` +
+    `📖 Reading: ${state.scores.reading}/25\n` +
+    `📝 Vocabulary: ${state.scores.vocabulary}/25\n` +
+    `🎧 Listening: ${state.scores.listening}/25\n\n` +
+    `جرّب الاختبار أنت أيضًا 👉 ${window.location.href.split('?')[0]}\n` +
+    `🎓 أكاديمية عايد | STEP 2026`
+  );
+
+  fr.innerHTML = `
+  <div class="final-screen">
+
+    <!-- ══════ HERO ══════ -->
+    <div class="fr-hero-lems">
+      <div class="fr-confetti" id="frConfetti"></div>
+      <div class="fr-big-score" id="frCircle" style="border-color:${color};box-shadow:0 0 60px ${color}22;">
+        <div class="fr-score-num" style="color:${color};">${pct}</div>
+        <div class="fr-score-lbl">/ 100 — النتيجة الكلية</div>
+      </div>
+      <h2 class="fr-title">${grade}</h2>
+      <p class="fr-subtitle">${msg}</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:0;">
+        <a href="quiz.html" class="btn btn-outline"><i class="fas fa-redo"></i> إعادة الاختبار</a>
+        <a href="summaries.html" class="btn btn-navy"><i class="fas fa-book-open"></i> مراجعة الملخصات</a>
+      </div>
+    </div>
+
+    <!-- ══════ SECTION BREAKDOWN CARDS ══════ -->
+    <h3 style="font-size:1rem;font-weight:900;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+      <i class="fas fa-chart-bar" style="color:var(--gold)"></i> النتيجة التفصيلية لكل قسم
+    </h3>
+    <div class="fr-breakdown-lems">${bdCards}</div>
+
+    <!-- Detailed table -->
+    <div class="fr-review-table">
+      <div class="frt-header"><i class="fas fa-table" style="color:var(--gold)"></i> تفصيل الأقسام</div>
+      <div class="frt-rows">${bdEl}</div>
+    </div>
+
+    <!-- ══════ ★ FEATURED COURSE — دورة STEP المميزة ══════ -->
+    <div style="
+      background: linear-gradient(145deg,rgba(247,174,27,0.12),rgba(15,53,92,0.7));
+      border: 2.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 32px 28px 28px;
+      margin-bottom: 22px;
+      position: relative; overflow: hidden;
+      text-align: right;
+      box-shadow: 0 8px 40px rgba(247,174,27,0.2);
+    ">
+      <!-- Glow -->
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 75% 20%,rgba(247,174,27,0.12),transparent);pointer-events:none;"></div>
+
+      <!-- Crown ribbon -->
+      <div style="
+        position:absolute;top:0;right:0;
+        background:linear-gradient(135deg,#F7AE1B,#e09900);
+        color:#000;font-size:0.7rem;font-weight:900;
+        padding:6px 18px 6px 12px; border-radius:0 var(--radius) 0 14px;
+        display:flex;align-items:center;gap:5px;
+        box-shadow:0 3px 12px rgba(247,174,27,0.5);
+        animation:ribbonPulse 2s ease-in-out infinite;
+      ">👑 الأفضل والأكثر مبيعًا</div>
+
+      <!-- Heading -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap;padding-left:90px;">
+        <span style="font-size:2.8rem;">⭐</span>
+        <div>
+          <div style="font-size:1.45rem;font-weight:900;color:var(--gold-pale);">دورة STEP المميزة</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">بنسختها الحديثة لاختبار كفايات اللغة الإنجليزية STEP 2026</div>
+        </div>
+      </div>
+
+      <!-- Goal line -->
+      <p style="font-size:0.95rem;color:#fde68a;font-weight:700;margin-bottom:18px;line-height:1.6;">
+        🎯 هدفك درجة عالية <strong>+90</strong>… فهنا البداية الصح!
+      </p>
+
+      <!-- Features grid -->
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px;">
+        ${[
+          '✅ تأهيل شامل من الصفر حتى الاحتراف',
+          '✅ أحدث نسخة مُحدَّثة لاختبار 2026',
+          '✅ استراتيجيات حصرية لرفع الدرجة',
+          '✅ تدريبات مكثفة + نماذج حقيقية',
+          '✅ متابعة شخصية من فريق الأكاديمية',
+          '✅ ضمان تحسّن الدرجة أو استرداد المبلغ'
+        ].map(f=>`<div style="font-size:0.84rem;color:var(--text2);display:flex;gap:7px;">${f}</div>`).join('')}
+      </div>
+
+      <!-- Price row -->
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+        <div style="font-size:2.5rem;font-weight:900;background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">249 ر.س</div>
+        <div>
+          <div style="font-size:1rem;color:var(--muted);text-decoration:line-through;line-height:1;">749 ر.س</div>
+          <div style="font-size:0.78rem;background:rgba(239,68,68,0.15);color:#f87171;padding:3px 10px;border-radius:50px;font-weight:900;display:inline-block;">وفّر 500 ر.س — خصم 67%</div>
+        </div>
+      </div>
+
+      <!-- CTA buttons -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" style="
+          display:inline-flex;align-items:center;gap:10px;
+          padding:15px 32px;border-radius:50px;
+          background:linear-gradient(135deg,#F7AE1B,#e09900);
+          color:#000;font-family:var(--font);font-weight:900;font-size:1.05rem;
+          text-decoration:none;
+          box-shadow:0 8px 28px rgba(247,174,27,0.5);
+          animation:ctaPulse 2.5s ease-in-out infinite;
+          border:none;cursor:pointer;
+        ">
+          <i class="fas fa-shopping-cart"></i> سجّل الآن في المتجر
+        </a>
+        <a href="https://t.me/Ayed_Academy_2026" target="_blank" style="
+          display:inline-flex;align-items:center;gap:9px;
+          padding:14px 24px;border-radius:50px;
+          background:#229ED9;color:#fff;
+          font-family:var(--font);font-weight:900;font-size:0.95rem;
+          text-decoration:none;
+        ">
+          <i class="fab fa-telegram"></i> استفسر عبر تيليجرام
+        </a>
+      </div>
+
+      <!-- Trust note -->
+      <div style="margin-top:14px;font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span>🛡️ ضمان استرداد كامل خلال 7 أيام</span>
+        <span>•</span>
+        <span>⚡ تفعيل فوري بعد الدفع</span>
+        <span>•</span>
+        <span>📲 دعم مباشر على مدار الساعة</span>
+      </div>
+    </div>
+
+    <!-- ══════ OTHER COURSES (compact) ══════ -->
+    <div style="margin-bottom:28px;">
+      <h3 style="font-size:0.88rem;font-weight:900;color:var(--muted2);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:16px;">
+        📦 الدورات الأخرى المتاحة
+      </h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+        <!-- دورة المكثفة -->
+        <div style="background:var(--grad-card);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:20px;text-align:right;position:relative;overflow:hidden;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">⚡</div>
+          <div style="font-size:1rem;font-weight:900;color:var(--text);margin-bottom:4px;">دورة STEP المكثفة</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:10px;">تحديث 2026</div>
+          <div style="font-size:0.78rem;color:var(--muted2);margin-bottom:12px;line-height:1.65;">
+            ⏰ مثالية إذا وقتك ضيق وتحتاج نتيجة سريعة قبل الاختبار.
+          </div>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px;">
+            <span style="font-size:1.6rem;font-weight:900;color:var(--gold);">199</span>
+            <span style="color:var(--muted);font-size:0.8rem;font-weight:700;">ر.س</span>
+            <span style="font-size:0.75rem;color:var(--muted);text-decoration:line-through;">549 ر.س</span>
+          </div>
+          <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" style="
+            display:flex;align-items:center;justify-content:center;gap:7px;
+            padding:10px 0;border-radius:50px;
+            background:var(--glass2);border:1.5px solid var(--border2);
+            color:var(--text);font-family:var(--font);font-weight:800;font-size:0.82rem;
+            text-decoration:none;transition:all 0.25s;
+          " onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--text)'">
+            <i class="fas fa-store"></i> عرض في المتجر
+          </a>
+        </div>
+
+        <!-- دورة الشاملة -->
+        <div style="background:var(--grad-card);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:20px;text-align:right;position:relative;overflow:hidden;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">📚</div>
+          <div style="font-size:1rem;font-weight:900;color:var(--text);margin-bottom:4px;">دورة STEP الشاملة</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:10px;">تحديث 2026</div>
+          <div style="font-size:0.78rem;color:var(--muted2);margin-bottom:12px;line-height:1.65;">
+            🏗️ لمن يريد بناء أساس قوي ومراجعة خطوة بخطوة.
+          </div>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px;">
+            <span style="font-size:1.6rem;font-weight:900;color:var(--gold);">149</span>
+            <span style="color:var(--muted);font-size:0.8rem;font-weight:700;">ر.س</span>
+            <span style="font-size:0.75rem;color:var(--muted);text-decoration:line-through;">399 ر.س</span>
+          </div>
+          <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" style="
+            display:flex;align-items:center;justify-content:center;gap:7px;
+            padding:10px 0;border-radius:50px;
+            background:var(--glass2);border:1.5px solid var(--border2);
+            color:var(--text);font-family:var(--font);font-weight:800;font-size:0.82rem;
+            text-decoration:none;transition:all 0.25s;
+          " onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--text)'">
+            <i class="fas fa-store"></i> عرض في المتجر
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Comparison note -->
+      <div style="margin-top:12px;padding:12px 16px;background:var(--glass);border-radius:var(--radius-sm);font-size:0.8rem;color:var(--muted);text-align:center;">
+        💡 <strong style="color:var(--gold-pale);">نصيحة الأكاديمية:</strong>
+        معظم الطلاب الناجحين يختارون <strong style="color:var(--text);">دورة STEP المميزة</strong> — فهي تجمع الشمولية والتكثيف بسعر لا يُقاوم.
+        <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" style="color:var(--gold);font-weight:900;text-decoration:none;margin-right:4px;">تصفّح المتجر الآن ←</a>
+      </div>
+    </div>
+
+    <!-- ══════ STUDY PLAN ══════ -->
+    <div class="study-plan-lems">
+      <div class="spl-header">
+        <i class="fas fa-calendar-alt" style="color:var(--gold);font-size:1.2rem;"></i>
+        <h3>خطة مذاكرتك الشخصية (4 أسابيع)</h3>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:18px;padding-right:2px;">
+        هذه الخطة مُعدَّة خصيصًا بناءً على مستواك في الاختبار — التزم بها مع دورتك للحصول على أفضل النتائج 💪
+      </p>
+      <div class="sp-weeks-grid">${planData}</div>
+    </div>
+
+    <!-- ══════ FINAL SHARE ══════ -->
+    <div class="final-share">
+      <div class="final-share-header">
+        <i class="fas fa-share-nodes" style="color:var(--gold)"></i>
+        شارك نتيجتك وساعد زملاءك
+      </div>
+      <p class="final-share-sub">
+        شارك نتيجتك وأوصِ بالموقع لزملائك — كل طالب تساعده هو أجر لك بإذن الله 🤲
+      </p>
+      <div class="final-share-quran">
+        <div class="fsq-text">${shareQuran.text}</div>
+        <div class="fsq-ref">${shareQuran.ref}</div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+          <div class="fsq-text" style="font-size:0.88rem;color:var(--muted);">${shareQuran.hadith}</div>
+        </div>
+      </div>
+      <div class="final-share-btns">
+        <button class="fsb fsb-tg" onclick="shareOnTelegram('${shareMsg}')"><i class="fab fa-telegram"></i> تيليجرام</button>
+        <button class="fsb fsb-wa" onclick="shareOnWhatsapp('${shareMsg}')"><i class="fab fa-whatsapp"></i> واتساب</button>
+        <button class="fsb fsb-tw" onclick="shareOnTwitter('${shareMsg}')"><i class="fab fa-twitter"></i> تويتر</button>
+        <button class="fsb fsb-cp" onclick="copyShareLink()"><i class="fas fa-link"></i> نسخ رابط الموقع</button>
+      </div>
+    </div>
+
+  </div>
+  `;
+
+  fr.scrollIntoView({behavior:'smooth', block:'start'});
+  launchConfetti();
+}
+
+function buildStudyPlanHTML(level) {
+  const plans = {
+    foundation:[
+      {w:'الأسبوع ١',days:[{d:'سبت',t:'Grammar'},{d:'أحد',t:'Grammar'},{d:'إثنين',t:'Vocab'},{d:'ثلاثاء',t:'راحة'},{d:'أربعاء',t:'Reading'},{d:'خميس',t:'Listening'},{d:'جمعة',t:'مراجعة'}]},
+      {w:'الأسبوع ٢',days:[{d:'سبت',t:'Grammar'},{d:'أحد',t:'Vocab'},{d:'إثنين',t:'Reading'},{d:'ثلاثاء',t:'Listening'},{d:'أربعاء',t:'Grammar'},{d:'خميس',t:'تجريبي'},{d:'جمعة',t:'راحة'}]},
+      {w:'الأسبوع ٣',days:[{d:'سبت',t:'مراجعة'},{d:'أحد',t:'Grammar'},{d:'إثنين',t:'Vocab'},{d:'ثلاثاء',t:'Reading'},{d:'أربعاء',t:'Listening'},{d:'خميس',t:'تجريبي'},{d:'جمعة',t:'مراجعة'}]},
+      {w:'الأسبوع ٤',days:[{d:'سبت',t:'مراجعة'},{d:'أحد',t:'تجريبي'},{d:'إثنين',t:'تصحيح'},{d:'ثلاثاء',t:'مراجعة'},{d:'أربعاء',t:'تجريبي'},{d:'خميس',t:'استعداد'},{d:'جمعة',t:'راحة'}]},
+    ],
+    intermediate:[
+      {w:'الأسبوع ١',days:[{d:'سبت',t:'Grammar'},{d:'أحد',t:'Reading'},{d:'إثنين',t:'Listening'},{d:'ثلاثاء',t:'تجريبي'},{d:'أربعاء',t:'مراجعة'},{d:'خميس',t:'Vocab'},{d:'جمعة',t:'راحة'}]},
+      {w:'الأسبوع ٢',days:[{d:'سبت',t:'Reading'},{d:'أحد',t:'Grammar'},{d:'إثنين',t:'Listening'},{d:'ثلاثاء',t:'Vocab'},{d:'أربعاء',t:'تجريبي'},{d:'خميس',t:'مراجعة'},{d:'جمعة',t:'راحة'}]},
+      {w:'الأسبوع ٣',days:[{d:'سبت',t:'تجريبي'},{d:'أحد',t:'تصحيح'},{d:'إثنين',t:'Grammar'},{d:'ثلاثاء',t:'Reading'},{d:'أربعاء',t:'Vocab'},{d:'خميس',t:'Listening'},{d:'جمعة',t:'راحة'}]},
+      {w:'الأسبوع ٤',days:[{d:'سبت',t:'مراجعة'},{d:'أحد',t:'نموذج كامل'},{d:'إثنين',t:'مراجعة'},{d:'ثلاثاء',t:'استعداد'},{d:'أربعاء',t:'استعداد'},{d:'خميس',t:'راحة'},{d:'جمعة',t:'الاختبار'}]},
+    ],
+    advanced:[
+      {w:'الأسبوع ١',days:[{d:'سبت',t:'نموذج كامل'},{d:'أحد',t:'تصحيح'},{d:'إثنين',t:'نقاط ضعف'},{d:'ثلاثاء',t:'Grammar'},{d:'أربعاء',t:'Reading'},{d:'خميس',t:'نموذج'},{d:'جمعة',t:'مراجعة'}]},
+      {w:'الأسبوع ٢',days:[{d:'سبت',t:'Vocab'},{d:'أحد',t:'Listening'},{d:'إثنين',t:'نموذج كامل'},{d:'ثلاثاء',t:'تصحيح'},{d:'أربعاء',t:'استراتيجيات'},{d:'خميس',t:'نموذج'},{d:'جمعة',t:'راحة'}]},
+      {w:'الأسبوع ٣',days:[{d:'سبت',t:'مراجعة شاملة'},{d:'أحد',t:'نموذج 51'},{d:'إثنين',t:'نموذج 52'},{d:'ثلاثاء',t:'مقارنة'},{d:'أربعاء',t:'نقاط ضعف'},{d:'خميس',t:'نموذج'},{d:'جمعة',t:'راحة'}]},
+      {w:'الأسبوع ٤',days:[{d:'سبت',t:'مراجعة'},{d:'أحد',t:'نموذج كامل'},{d:'إثنين',t:'مراجعة'},{d:'ثلاثاء',t:'استعداد'},{d:'أربعاء',t:'راحة'},{d:'خميس',t:'مراجعة خفيفة'},{d:'جمعة',t:'الاختبار'}]},
+    ]
+  };
+  return (plans[level]||plans.intermediate).map(w=>`
+    <div class="sp-week-card">
+      <div class="sp-week-title"><i class="fas fa-calendar-week"></i> ${w.w}</div>
+      <div class="sp-days-row">
+        ${w.days.map(d=>`<div class="sp-day-pill"><div class="dd">${d.d}</div><div class="dt">${d.t}</div></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+/* ════════════════════════
+   CONFETTI
+════════════════════════ */
+function launchConfetti() {
+  const wrap = document.getElementById('frConfetti');
+  if (!wrap) return;
+  const colors = ['#F7AE1B','#ffd168','#22c55e','#3b82f6','#8b5cf6','#ef4444','#fff'];
+  for (let i=0;i<40;i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100+'%';
+    s.style.background = colors[Math.floor(Math.random()*colors.length)];
+    s.style.animationDelay = Math.random()*3+'s';
+    s.style.animationDuration = (3+Math.random()*2)+'s';
+    wrap.appendChild(s);
+  }
+}
+
+/* ════════════════════════
+   NAVIGATION
+════════════════════════ */
+function goSection(sec) {
+  sections.forEach(s => {
+    document.getElementById(`sec-${s}`).style.display = 'none';
+    document.getElementById(`lpbtn-${s}`).classList.remove('active');
+  });
+  document.getElementById(`sec-${sec}`).style.display = 'block';
+  document.getElementById(`lpbtn-${sec}`).classList.add('active');
+  document.getElementById('final-result').style.display = 'none';
+  state.current = sec;
+
+  // If section not done, show current question; else show done message
+  if (!state.done[sec]) {
+    buildQuestion(sec, state_qIdx[sec]);
+    updateQuestionMap(sec);
+  }
+  closeMobilePanel();
+  window.scrollTo({top: document.getElementById('examArea').offsetTop - 80, behavior:'smooth'});
+}
+
+/* ════════════════════════
+   TIMER
+════════════════════════ */
+function startTimer() {
+  state.timerInterval = setInterval(() => {
+    if (!state.startTime) return;
+    const elapsed = Math.floor((Date.now()-state.startTime)/1000);
+    const m = String(Math.floor(elapsed/60)).padStart(2,'0');
+    const s = String(elapsed%60).padStart(2,'0');
+    const display = `${m}:${s}`;
+    document.getElementById('timerDisplay').textContent = display;
+    document.getElementById('mobileTimer').textContent = display;
+  }, 1000);
+}
+
+/* ════════════════════════
+   SHARE FUNCTIONS
+════════════════════════ */
+let _shareModalText = '';
+function shareQuestion(sec, idx) {
+  const q = QUESTIONS[sec][idx];
+  const siteUrl = window.location.href.split('?')[0];
+  _shareModalText = encodeURIComponent(`📝 سؤال من اختبار STEP 2026 — قسم ${secName(sec)}:\n\n${q.q}\n\n🔗 جرّب الاختبار كاملًا مجانًا:\n${siteUrl}\n\n🎓 أكاديمية عايد | @Ayed_Academy_2026`);
+  document.getElementById('qShareText').innerHTML = `<strong>${secName(sec)}</strong> — سؤال ${idx+1}:<br><br><em>${q.q.replace(/\n/g,'<br>').substring(0,140)}${q.q.length>140?'...':''}</em>`;
+  document.getElementById('qShareModal').classList.add('open');
+}
+function closeShareModal() { document.getElementById('qShareModal').classList.remove('open'); }
+function shareQModalTg() { window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href.split('?')[0])}&text=${_shareModalText}`,'_blank'); }
+function shareQModalWa() { window.open(`https://wa.me/?text=${_shareModalText}`,'_blank'); }
+function shareQModalTw() { window.open(`https://twitter.com/intent/tweet?text=${_shareModalText}`,'_blank'); }
+function shareQModalCopy() {
+  navigator.clipboard.writeText(window.location.href.split('?')[0]).then(()=>{
+    showCopyToast('✅ تم نسخ رابط الاختبار!');
+    closeShareModal();
+  }).catch(()=>{ alert('رابط الاختبار: '+window.location.href); });
+}
+
+function shareOnTelegram(text) { window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href.split('?')[0])}&text=${text}`,'_blank'); }
+function shareOnWhatsapp(text) { window.open(`https://wa.me/?text=${text}`,'_blank'); }
+function shareOnTwitter(text)  { window.open(`https://twitter.com/intent/tweet?text=${text}`,'_blank'); }
+function copyShareLink() {
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    showCopyToast('✅ تم نسخ رابط الموقع!');
+  }).catch(()=>{ alert('رابط الموقع: '+window.location.href); });
+}
+function showCopyToast(msg) {
+  const t = document.getElementById('copyToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ════════════════════════
+   MOBILE PANEL
+════════════════════════ */
+function toggleMobilePanel() {
+  const panel = document.getElementById('lemsPanel');
+  panel.classList.toggle('mobile-open');
+  if (panel.classList.contains('mobile-open')) {
+    const ov = document.createElement('div');
+    ov.className = 'mobile-panel-overlay';
+    ov.id = 'mobilePanelOverlay';
+    ov.onclick = closeMobilePanel;
+    document.body.appendChild(ov);
+  } else {
+    closeMobilePanel();
+  }
+}
+function closeMobilePanel() {
+  const panel = document.getElementById('lemsPanel');
+  panel.classList.remove('mobile-open');
+  const ov = document.getElementById('mobilePanelOverlay');
+  if (ov) ov.remove();
+}
+
+/* ════════════════════════
+   AI ASSISTANT
+════════════════════════ */
+const aiResponses = {
+  start: `🚀 لبدأ الاختبار:\n1️⃣ اختر القسم الذي تريد البدء منه من الأزرار أدناه\n2️⃣ اضغط "ابدأ الاختبار الآن"\n3️⃣ اختر إجابة لكل سؤال وستظهر النتيجة فورًا\n4️⃣ ستحصل على شرح مفصّل مع كل إجابة\n\n📊 يمكنك التنقل بين الأقسام الأربعة بحرية من الشريط الجانبي في أي وقت.`,
+  sections: `📋 اختبار STEP 2026 يتكون من 4 أقسام:\n\n✏️ Grammar — القواعد النحوية (25 سؤالًا)\n📖 Reading — الفهم القرائي (25 سؤالًا)\n📝 Vocabulary — المفردات في السياق (25 سؤالًا)\n🎧 Listening — مهارات الاستماع (25 سؤالًا)\n\n📊 الإجمالي: 100 سؤال بمستوى STEP الحقيقي`,
+  course: `🎯 الدورة المناسبة تعتمد على نتيجة الاختبار:\n\n📘 أقل من 60% → الدورة التأسيسية (199 ر.س)\n  ✓ مناسبة للمبتدئين\n  ✓ تأسيس قوي في القواعد والمفردات\n\n📗 60-80% → الدورة المتوسطة (299 ر.س)\n  ✓ للطلاب ذوي المستوى المتوسط\n  ✓ تعمّق في مهارات STEP\n\n📙 أكثر من 80% → الدورة المتقدمة (399 ر.س)\n  ✓ لمن يستهدف الدرجات العليا\n  ✓ استراتيجيات متقدمة\n\n🛒 المتجر: axzjhder.gensparkclaw.com/\n📞 للتسجيل والاستفسار: t.me/Ayed_Academy_2026`,
+  contact: `📱 التواصل مع أكاديمية عايد:\n\n📩 تيليجرام (الأفضل):\nt.me/Ayed_Academy_2026\n\n✅ يمكنك الاستفسار عن:\n• تسجيل الدورات والأسعار\n• الجداول الدراسية\n• تفاصيل المناهج\n• الضمانات والعروض\n• أي سؤال تعليمي\n\nنتشرف بخدمتك! 🌟`,
+  summaries: `📚 الملخصات التعليمية متاحة في صفحة الملخصات:\n\n📖 Grammar — أهم القواعد النحوية وأكثرها ظهورًا في STEP\n📚 Reading — استراتيجيات الفهم القرائي والأسئلة الاستنتاجية\n📝 Vocabulary — المفردات الأكاديمية المتكررة مع أمثلة\n🎧 Listening — أنواع أسئلة الاستماع ومفاتيح الإجابة\n\n🔗 اضغط على "الملخصات" في القائمة العلوية للوصول إليها مباشرةً.`,
+  score: `📊 نسبة النجاح في STEP تختلف حسب الجهة الطالبة:\n\n🏛️ القبول الجامعي العام: 60%+\n🎓 البرامج الأكاديمية المتقدمة: 70%+\n🌟 البرامج التنافسية: 85%+\n💼 بعض وظائف الحكومة: 65%+\n\n💡 نصيحتنا: استهدف 75%+ لضمان تجاوز معظم المتطلبات وترك هامش أمان.`,
+  tips: `💡 أفضل نصائح التحضير لـ STEP:\n\n1️⃣ ابدأ بالملخصات قبل الاختبار\n2️⃣ حل الاختبار التجريبي أكثر من مرة\n3️⃣ راجع الأسئلة الخاطئة وافهم سببها\n4️⃣ Grammar: ركّز على الأزمنة والجمل الشرطية\n5️⃣ Reading: اقرأ الأسئلة أولًا ثم الفقرة\n6️⃣ Vocabulary: تعلّم المفردات في سياقها\n7️⃣ Listening: انتبه للكلمات الرئيسية\n8️⃣ نم جيدًا قبل الاختبار الحقيقي 😴`,
+  time: `⏰ الوقت المُقترح للتحضير:\n\n📅 4 أسابيع (موصى به):\n• الأسبوع 1-2: دراسة الملخصات وحل الاختبار\n• الأسبوع 3: مراجعة الأخطاء وتقوية نقاط الضعف\n• الأسبوع 4: مراجعة شاملة واستعداد نهائي\n\n⚡ أسبوعان (مكثّف):\n• يوميًا 2-3 ساعات مع التركيز على الأقسام الضعيفة\n\n🏆 الخطة المثلى موجودة في نتيجة الاختبار التجريبي!`,
+  grammar: `✏️ Grammar في STEP يشمل:\n\n📌 أهم المواضيع:\n• الأزمنة (Tenses) — خاصة Perfect وConditionals\n• subject-verb agreement\n• Prepositions و Phrasal Verbs\n• Reported Speech\n• جمل الصلة (Relative Clauses)\n• الجمل الشرطية الثلاث\n• Active/Passive Voice\n\n💡 نصيحة: هذا القسم قابل للتحسين الكبير مع الممارسة!`,
+  reading: `📖 Reading في STEP يشمل:\n\n📌 أنواع الأسئلة:\n• Main Idea — الفكرة الرئيسية\n• Inference — الاستنتاج\n• Vocabulary in Context — المفردات في السياق\n• Author's Purpose/Tone — هدف الكاتب ونبرته\n• Detail Questions — الأسئلة التفصيلية\n\n💡 استراتيجية: اقرأ الأسئلة أولًا، ثم الفقرة — وفّر الوقت!`,
+  vocab: `📝 Vocabulary في STEP:\n\n📌 ما يُختبر:\n• Synonyms — مرادفات\n• Antonyms — أضداد\n• Meaning in Context — المعنى في السياق\n• Academic Word List\n\n🔤 أهم مجموعات المفردات:\n• Positive: benevolent, lucid, eloquent\n• Negative: ambiguous, volatile, reticent\n• Actions: mitigate, exacerbate, fortify\n• Academic: pragmatic, paradigm, scrutinize`,
+  listening: `🎧 Listening في STEP:\n\n📌 أنواع النصوص المُستمعة:\n• محادثات بين طلاب أو أساتذة\n• محاضرات أكاديمية\n• إعلانات وأخبار\n• بودكاست علمي\n• حوارات مهنية\n\n💡 نصائح:\n• ركّز على الكلمات الرئيسية\n• انتبه للأرقام والتواريخ والأسماء\n• لا تتوقف عند كلمة غير مفهومة — تابع!\n• Practice listening with academic content daily`,
+  price: `💰 أسعار دورات أكاديمية عايد:\n\n📘 الدورة التأسيسية: 199 ر.س\n  (موصوف للطلاب أقل من 60%)\n\n📗 الدورة المتوسطة: 299 ر.س\n  (موصوف للطلاب 60-80%)\n\n📙 الدورة المتقدمة: 399 ر.س\n  (موصوف للطلاب أكثر من 80%)\n\n📦 الباقة الكاملة: 449 ر.س\n  (جميع المستويات + مزايا إضافية)\n\n💬 تواصل معنا للعروض والخصومات: t.me/Ayed_Academy_2026`,
+  guarantee: `🛡️ ضمانات أكاديمية عايد:\n\n✅ ضمان رضا تام\n✅ محتوى محدّث بحسب آخر نماذج STEP\n✅ شرح مفصّل لكل سؤال\n✅ دعم متواصل على تيليجرام\n✅ إمكانية إعادة الاختبار مجانًا\n✅ خطة مذاكرة مخصصة حسب مستواك\n\n📩 للمزيد: t.me/Ayed_Academy_2026`,
+  nav: `🧭 التنقل في الموقع:\n\n🏠 الرئيسية — معلومات عامة عن الأكاديمية\n📚 الملخصات — ملخصات تعليمية للأقسام الأربعة\n📝 الاختبار — 100 سؤال تفاعلي (أنت هنا الآن)\n📞 للدورات — تواصل عبر تيليجرام\n\n💡 يمكنك الضغط على أي قسم من القائمة العلوية للانتقال إليه مباشرةً.`,
+};
+
+function toggleAIChat() {
+  const panel = document.getElementById('aiChatPanel');
+  const badge = document.getElementById('aiNotifBadge');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) {
+    badge.style.display = 'none';
+    document.getElementById('aiInput').focus();
+  }
+}
+
+function aiQuickReply(key) {
+  const labels = {
+    start:'كيف أبدأ الاختبار؟',
+    sections:'ما هي أقسام STEP؟',
+    course:'أي دورة تناسبني؟',
+    contact:'كيف أتواصل مع الأكاديمية؟',
+    summaries:'أين الملخصات؟',
+    score:'ما نسبة النجاح في STEP؟',
+    tips:'نصائح للتحضير',
+    time:'كم وقت التحضير؟',
+    grammar:'ما مواضيع Grammar؟',
+    reading:'كيف أحل Reading؟',
+    vocab:'كيف أدرس Vocabulary؟',
+    listening:'نصائح Listening',
+    price:'ما أسعار الدورات؟',
+    guarantee:'ما هي ضمانات الأكاديمية؟',
+    nav:'كيف أتنقل في الموقع؟',
+  };
+  addAIMsg(labels[key]||key, 'user');
+  const typing = document.getElementById('aiTyping');
+  typing.style.display = 'flex';
+  setTimeout(()=>{
+    typing.style.display = 'none';
+    addAIMsg(aiResponses[key]||`شكرًا على سؤالك! 📩 للحصول على إجابة دقيقة، تواصل مع أكاديمية عايد مباشرةً:\n\nt.me/Ayed_Academy_2026`, 'bot');
+  }, 900);
+}
+
+function sendAIMsg() {
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addAIMsg(msg, 'user');
+  input.value = '';
+  const typing = document.getElementById('aiTyping');
+  typing.style.display = 'flex';
+
+  const low = msg.toLowerCase().replace(/[أإآا]/g,'ا').replace(/[ةه]/g,'ه');
+  let response;
+  
+  if (low.includes('ابدا')||low.includes('ابده')||low.includes('كيف ابدا')||low.includes('start')||low.includes('بدايه')) response = aiResponses.start;
+  else if (low.includes('قسم')||low.includes('اقسام')||low.includes('section')||low.includes('parts')) response = aiResponses.sections;
+  else if (low.includes('دوره')||low.includes('course')||low.includes('تسجيل')||low.includes('التحاق')) response = aiResponses.course;
+  else if (low.includes('سعر')||low.includes('ثمن')||low.includes('تكلفه')||low.includes('كم تكلف')||low.includes('price')||low.includes('ريال')) response = aiResponses.price;
+  else if (low.includes('تواصل')||low.includes('تيليجرام')||low.includes('telegram')||low.includes('contact')||low.includes('اتواصل')||low.includes('وتساب')||low.includes('واتساب')) response = aiResponses.contact;
+  else if (low.includes('ملخص')||low.includes('summary')||low.includes('summaries')||low.includes('درس')) response = aiResponses.summaries;
+  else if (low.includes('نسبه')||low.includes('نجاح')||low.includes('درجه')||low.includes('كم نسبه')||low.includes('passing')||low.includes('score')) response = aiResponses.score;
+  else if (low.includes('نصيحه')||low.includes('نصائح')||low.includes('tips')||low.includes('كيف احضر')||low.includes('تحضير')) response = aiResponses.tips;
+  else if (low.includes('وقت')||low.includes('كم يوم')||low.includes('كم اسبوع')||low.includes('time')||low.includes('متى')) response = aiResponses.time;
+  else if (low.includes('grammar')||low.includes('قواعد')||low.includes('نحو')) response = aiResponses.grammar;
+  else if (low.includes('reading')||low.includes('قرائي')||low.includes('قراءه')) response = aiResponses.reading;
+  else if (low.includes('vocabulary')||low.includes('مفردات')||low.includes('vocab')) response = aiResponses.vocab;
+  else if (low.includes('listening')||low.includes('استماع')) response = aiResponses.listening;
+  else if (low.includes('ضمان')||low.includes('guarantee')||low.includes('مضمون')) response = aiResponses.guarantee;
+  else if (low.includes('تنقل')||low.includes('صفحه')||low.includes('موقع')||low.includes('navigate')) response = aiResponses.nav;
+  else if (low.includes('شكر')||low.includes('ممنون')||low.includes('thanks')||low.includes('شكرا')) response = 'العفو! 😊 سعيد بخدمتك دائمًا. هل تحتاج مساعدة في شيء آخر؟';
+  else if (low.includes('مرحبا')||low.includes('هلا')||low.includes('السلام')||low.includes('اهلا')||low.includes('hello')||low.includes('hi')) response = 'وعليكم السلام ورحمة الله! 👋 أنا هنا لمساعدتك. يمكنك اختيار أحد الأسئلة الشائعة أدناه أو اكتب سؤالك مباشرةً!';
+  else if (low.includes('step')||low.includes('اختبار')) response = `ℹ️ اختبار STEP (Standard Test of English Proficiency) هو اختبار قياس الكفاءة في اللغة الإنجليزية.\n\nيغطي 4 أقسام: Grammar, Reading, Vocabulary, Listening\n\nتستخدمه معظم الجامعات والجهات الحكومية السعودية للقبول والتوظيف.\n\n📝 جرّب الاختبار التجريبي هنا مجانًا!`;
+  else response = `شكرًا على سؤالك! 🤔\n\nللحصول على إجابة دقيقة من فريق أكاديمية عايد، تواصل معنا مباشرةً:\n\n📩 تيليجرام: t.me/Ayed_Academy_2026\n\nنحن هنا دائمًا لمساعدتك! 🌟`;
+
+  setTimeout(()=>{
+    typing.style.display = 'none';
+    addAIMsg(response, 'bot');
+  }, Math.min(800 + msg.length * 15, 2000));
+}
+
+function addAIMsg(text, type) {
+  const messages = document.getElementById('aiMessages');
+  const msg = document.createElement('div');
+  msg.className = `acp-msg ${type}`;
+  if (type === 'bot') msg.innerHTML = `<div class="bot-name">مساعد عايد</div>${text.replace(/\n/g,'<br>')}`;
+  else msg.textContent = text;
+  messages.appendChild(msg);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+/* ════════════════════════
+   HELPERS
+════════════════════════ */
+function secName(s) {
+  return {grammar:'Grammar',reading:'Reading',vocabulary:'Vocabulary',listening:'Listening'}[s];
+}
+
+// Navbar
+const navbar = document.getElementById('navbar');
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+});
+scrollTopBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('navToggle').addEventListener('click', () => {
+  const menu = document.getElementById('mobileMenu');
+  const icon = document.getElementById('navIcon');
+  const open = menu.classList.toggle('open');
+  icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+});
+
+// URL section param (only after exam starts)
+const initParam = new URLSearchParams(window.location.search).get('section');
+if (initParam && sections.includes(initParam)) {
+  state.startSection = initParam;
+  document.querySelectorAll('.sec-select-btn').forEach(b => b.classList.remove('selected'));
+  const targetBtn = document.querySelector(`.sec-select-btn:nth-child(${sections.indexOf(initParam)+1})`);
+  if(targetBtn) targetBtn.classList.add('selected');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>الدورات — عايد | STEP 2026</title>
+<link rel="icon" href="images/favicon.ico" type="image/x-icon"/>
+<link rel="stylesheet" href="css/shared.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css"/>
+<style>
+/* ── COURSES EXCLUSIVE ── */
+
+/* Course cards */
+.courses-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 28px; margin-bottom: 60px;
+}
+@media(max-width:900px) { .courses-grid { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; } }
+
+.course-card {
+  background: var(--grad-card); border: 2px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: all 0.35s; position: relative;
+  display: flex; flex-direction: column;
+}
+.course-card:hover { transform: translateY(-8px); border-color: var(--border2); box-shadow: var(--shadow2); }
+.course-card.featured { border-color: var(--gold); box-shadow: var(--glow); }
+.course-card.featured:hover { box-shadow: var(--glow2); }
+
+.cc-ribbon {
+  position: absolute; top: 20px; left: -1px;
+  background: var(--grad-gold); color: #000;
+  padding: 5px 16px 5px 12px; font-size: 0.72rem; font-weight: 900;
+  border-radius: 0 50px 50px 0;
+  box-shadow: 0 4px 12px rgba(247,174,27,0.4);
+}
+
+.cc-header {
+  padding: 28px 24px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.cc-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  opacity: 0.07;
+}
+.course-card:nth-child(1) .cc-header::before { background: radial-gradient(circle at 80% 20%, var(--info), transparent); }
+.course-card:nth-child(2) .cc-header::before { background: radial-gradient(circle at 80% 20%, var(--gold), transparent); }
+.course-card:nth-child(3) .cc-header::before { background: radial-gradient(circle at 80% 20%, var(--purple), transparent); }
+.course-card:nth-child(4) .cc-header::before { background: radial-gradient(circle at 80% 20%, var(--teal), transparent); }
+
+.cc-emoji { font-size: 2.8rem; margin-bottom: 14px; }
+.cc-badge { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 12px; }
+.cc-name { font-size: 1.25rem; font-weight: 900; margin-bottom: 8px; line-height: 1.3; }
+.cc-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+.cc-price-box {
+  padding: 16px 24px;
+  background: rgba(255,255,255,0.025);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.cc-price { font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+.cc-price-row { display: flex; align-items: baseline; gap: 10px; }
+.cc-orig { font-size: 0.95rem; color: var(--muted); text-decoration: line-through; }
+.cc-disc {
+  background: var(--danger-bg); color: var(--danger);
+  padding: 3px 10px; border-radius: 50px; font-size: 0.72rem; font-weight: 900;
+}
+
+.cc-body { padding: 20px 24px; flex: 1; }
+.cc-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.cc-feat { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--text2); }
+.cc-feat i { color: var(--success); font-size: 0.85rem; margin-top: 3px; flex-shrink: 0; }
+.cc-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.cc-meta-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+.cc-meta-item i { color: var(--gold); }
+
+.cc-footer { padding: 20px 24px; border-top: 1px solid var(--border); }
+.cc-cta { width: 100%; display: block; text-align: center; margin-bottom: 10px; }
+.cc-whatsapp {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px; border-radius: 50px; background: var(--glass2); border: 1px solid var(--border);
+  color: #4ade80; font-family: var(--font); font-size: 0.84rem; font-weight: 800;
+  transition: var(--transition); cursor: pointer;
+}
+.cc-whatsapp:hover { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.4); transform: translateY(-2px); }
+
+/* Level indicator */
+.level-tabs {
+  display: flex; gap: 10px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap;
+}
+.level-tab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: 50px;
+  border: 2px solid var(--border); background: transparent;
+  color: var(--muted); font-family: var(--font); font-weight: 800;
+  font-size: 0.88rem; cursor: pointer; transition: var(--transition);
+}
+.level-tab.active { background: var(--grad-gold); color: #000; border-color: transparent; }
+.level-tab:hover:not(.active) { border-color: var(--border2); color: var(--gold); }
+
+/* Compare table */
+.compare-wrap { overflow-x: auto; margin-bottom: 60px; }
+.compare-table {
+  width: 100%; border-collapse: collapse; min-width: 600px;
+}
+.compare-table th {
+  padding: 16px 18px; text-align: center; font-weight: 900;
+  font-size: 0.88rem; background: var(--card2);
+  border: 1px solid var(--border);
+}
+.compare-table th:first-child { text-align: right; width: 40%; }
+.compare-table td {
+  padding: 14px 18px; text-align: center; font-size: 0.88rem;
+  border: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.compare-table td:first-child { text-align: right; color: var(--text2); font-weight: 600; }
+.compare-table tr:hover td { background: var(--glass2); }
+.compare-table .check { color: var(--success); font-size: 1rem; }
+.compare-table .cross { color: var(--muted); font-size: 0.8rem; }
+.compare-table .highlight-col { background: rgba(247,174,27,0.05); }
+.compare-table thead th.highlight-col {
+  background: linear-gradient(135deg, rgba(247,174,27,0.1), rgba(247,174,27,0.05));
+  color: var(--gold);
+}
+
+/* FAQ */
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item {
+  background: var(--grad-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); margin-bottom: 12px;
+  overflow: hidden; transition: border-color 0.3s;
+}
+.faq-item:hover { border-color: var(--border2); }
+.faq-q {
+  padding: 18px 20px; font-weight: 800; font-size: 0.95rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.faq-q i { color: var(--gold); font-size: 0.9rem; transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.open .faq-q i { transform: rotate(45deg); }
+.faq-a {
+  display: none; padding: 0 20px 18px;
+  font-size: 0.88rem; color: var(--muted); line-height: 1.85;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* Testimonials mini */
+.testi-mini-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+@media(max-width:768px) { .testi-mini-grid { grid-template-columns: 1fr; } }
+.testi-mini {
+  background: var(--grad-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 20px;
+  transition: var(--transition);
+}
+.testi-mini:hover { border-color: var(--border2); transform: translateY(-3px); }
+.tm-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 10px; }
+.tm-text { font-size: 0.88rem; color: var(--text2); line-height: 1.8; margin-bottom: 14px; font-style: italic; }
+.tm-author { display: flex; align-items: center; gap: 10px; }
+.tm-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--grad-gold); color: #000; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.88rem; flex-shrink: 0; }
+.tm-name { font-weight: 800; font-size: 0.84rem; }
+.tm-score { font-size: 0.72rem; color: var(--success); }
+
+/* Guarantee strip */
+.guarantee-strip {
+  background: linear-gradient(135deg, rgba(34,197,94,0.06), rgba(15,53,92,0.3));
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: var(--radius); padding: 32px; text-align: center;
+  margin-bottom: 60px;
+}
+.gs-badges { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.gs-badge {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--glass2); border: 1px solid var(--border);
+  border-radius: 50px; padding: 10px 20px;
+  font-size: 0.85rem; font-weight: 700;
+}
+.gs-badge i { color: var(--success); }
+
+/* ── Bundle card responsive ── */
+@media (max-width: 640px) {
+  .bundle-inner { grid-template-columns: 1fr !important; }
+  .bundle-inner .cc-header { border-left: none !important; border-bottom: 1px solid var(--border); }
+  .courses-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 480px) {
+  .course-card { padding: 0; }
+  .cc-header { padding: 20px 16px; }
+  .cc-body   { padding: 18px 16px; }
+  .cc-price  { font-size: 1.8rem; }
+  .cc-name   { font-size: 1.1rem; }
+  .hero-banner { padding: 40px 16px 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-track">
+    <span class="ticker-item">🎓 دورات أكاديمية عايد — STEP 2026 | خصومات حتى 50%</span>
+    <span class="ticker-item">🏆 آلاف الطلاب نجحوا بفضل دوراتنا</span>
+    <span class="ticker-item">⚡ سجّل الآن وابدأ فورًا</span>
+    <span class="ticker-item">💎 ضمان جودة التعلم أو استعادة المبلغ</span>
+    <span class="ticker-item">🎓 دورات أكاديمية عايد — STEP 2026 | خصومات حتى 50%</span>
+    <span class="ticker-item">🏆 آلاف الطلاب نجحوا بفضل دوراتنا</span>
+    <span class="ticker-item">⚡ سجّل الآن وابدأ فورًا</span>
+    <span class="ticker-item">💎 ضمان جودة التعلم أو استعادة المبلغ</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="أكاديمية عايد" class="nav-logo-img"/>
+      <div class="nav-logo-text">
+        <div class="nav-logo-title">عايد | STEP 2026</div>
+        <div class="nav-logo-sub">أكاديمية عايد للغة الإنجليزية</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a>
+      <a href="summaries.html" class="nav-link"><i class="fas fa-book-open"></i> الملخصات</a>
+      <a href="quiz.html" class="nav-link"><i class="fas fa-pen-fancy"></i> الاختبار</a>
+      <a href="https://mohhamed1520.github.io/ayedhelmstep/" class="nav-link active"><i class="fas fa-graduation-cap"></i> الدورات</a>
+      <a href="https://t.me/stepp2024" target="_blank" class="nav-link" style="color:#229ED9;font-weight:900;"><i class="fab fa-telegram"></i> قناة أحدث التسريبات</a>
+    </div>
+    <a href="quiz.html" class="nav-cta btn btn-gold">
+      <i class="fas fa-play"></i> ابدأ الاختبار
+    </a>
+    <button class="nav-toggle" id="navToggle"><i class="fas fa-bars" id="navIcon"></i></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+    <a href="summaries.html"><i class="fas fa-book-open"></i> الملخصات</a>
+    <a href="quiz.html"><i class="fas fa-pen-fancy"></i> الاختبار</a>
+    <a href="https://mohhamed1520.github.io/ayedhelmstep/" class="active"><i class="fas fa-graduation-cap"></i> الدورات</a>
+    <a href="https://t.me/stepp2024" target="_blank" style="color:#229ED9;font-weight:900;"><i class="fab fa-telegram"></i> قناة أحدث التسريبات</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+      <span><i class="fas fa-chevron-left"></i></span>
+      <span>الدورات</span>
+    </div>
+    <h1 class="page-hero-title">
+      دورات <span class="gold">أكاديمية عايد</span><br>لـ STEP 2026
+    </h1>
+    <p class="page-hero-desc">
+      اختر الدورة المناسبة لمستواك وابدأ رحلتك نحو اجتياز STEP 2026 بأعلى درجة ممكنة
+    </p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+      <a href="quiz.html" class="btn btn-outline btn-lg">
+        <i class="fas fa-compass"></i> اختبر مستواك أولًا
+      </a>
+      <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" class="btn btn-gold btn-lg">
+        <i class="fas fa-store"></i> تصفح المتجر الآن
+      </a>
+      <a href="https://t.me/Ayed_Academy_2026" target="_blank" class="btn btn-lg" style="background:#229ED9;color:#fff;font-weight:900;border-radius:50px;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;text-decoration:none;">
+        <i class="fab fa-telegram"></i> استفسر عبر تيليجرام
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div style="background:var(--bg2);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="grid-4" style="padding:28px 0;gap:0;">
+      <div style="text-align:center;padding:10px;border-left:1px solid var(--border);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--gold);">+5,000</div>
+        <div style="font-size:0.75rem;color:var(--muted);">طالب مسجّل</div>
+      </div>
+      <div style="text-align:center;padding:10px;border-left:1px solid var(--border);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--success);">92%</div>
+        <div style="font-size:0.75rem;color:var(--muted);">نسبة النجاح</div>
+      </div>
+      <div style="text-align:center;padding:10px;border-left:1px solid var(--border);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--info);">4</div>
+        <div style="font-size:0.75rem;color:var(--muted);">دورات متخصصة</div>
+      </div>
+      <div style="text-align:center;padding:10px;">
+        <div style="font-size:1.8rem;font-weight:900;color:#a78bfa;">4.9 ⭐</div>
+        <div style="font-size:0.75rem;color:var(--muted);">تقييم الطلاب</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+  <!-- COURSES -->
+  <section class="section" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow"><i class="fas fa-graduation-cap"></i> دوراتنا</div>
+        <h2 class="section-title">اختر <span class="highlight">دورتك المناسبة</span></h2>
+        <p class="section-desc">
+          أربع دورات مصممة بعناية لتناسب جميع المستويات — من المبتدئ إلى المتقدم
+        </p>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Level filter -->
+      <div class="level-tabs">
+        <button class="level-tab active" onclick="filterCourses('all')"><i class="fas fa-th"></i> جميع الدورات</button>
+        <button class="level-tab" onclick="filterCourses('foundation')"><i class="fas fa-seedling"></i> مبتدئ</button>
+        <button class="level-tab" onclick="filterCourses('intermediate')"><i class="fas fa-chart-line"></i> متوسط</button>
+        <button class="level-tab" onclick="filterCourses('advanced')"><i class="fas fa-rocket"></i> متقدم</button>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid">
+
+        <!-- Course 1: Foundation -->
+        <div class="course-card" data-level="foundation">
+          <div class="cc-header">
+            <div class="cc-emoji">🌟</div>
+            <div class="cc-badge"><span class="badge badge-navy"><i class="fas fa-seedling"></i> مبتدئ</span></div>
+            <div class="cc-name">دورة STEP التأسيسية</div>
+            <div class="cc-sub">الانطلاقة المثالية لمن يبدأ رحلته مع STEP. أسّس قاعدتك اللغوية وتعرّف على أسلوب الاختبار بعمق.</div>
+          </div>
+          <div class="cc-price-box">
+            <div class="cc-price-row">
+              <div class="cc-price">199 ر.س</div>
+              <div class="cc-orig">399 ر.س</div>
+              <div class="cc-disc">وفّر 50%</div>
+            </div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-meta">
+              <div class="cc-meta-item"><i class="fas fa-clock"></i> 8 أسابيع</div>
+              <div class="cc-meta-item"><i class="fas fa-video"></i> 40 محاضرة</div>
+              <div class="cc-meta-item"><i class="fas fa-users"></i> +2000 طالب</div>
+            </div>
+            <div class="cc-features">
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> قواعد اللغة الإنجليزية من الأساس</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> فهم أسلوب STEP الحديث</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> استراتيجيات الإجابة السريعة</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> تدريبات Grammar + Vocabulary</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> نموذج اختبار تجريبي مجاني</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> دعم مباشر من المدرب</div>
+            </div>
+          </div>
+          <div class="cc-footer">
+            <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" class="btn btn-gold cc-cta btn-lg">
+              <i class="fas fa-graduation-cap"></i> سجّل الآن
+            </a>
+            <a href="https://t.me/Ayed_Academy_2026" target="_blank" class="cc-whatsapp" style="display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(34,163,217,0.12);border:1px solid rgba(34,163,217,0.3);color:#60CBFF;border-radius:10px;padding:12px;font-size:0.82rem;font-weight:800;text-decoration:none;">
+              <i class="fab fa-telegram"></i> استفسر عبر تيليجرام
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 2: Intermediate (FEATURED) -->
+        <div class="course-card featured" data-level="intermediate">
+          <div class="cc-ribbon"><i class="fas fa-fire"></i> الأكثر مبيعًا</div>
+          <div class="cc-header">
+            <div class="cc-emoji">🚀</div>
+            <div class="cc-badge"><span class="badge badge-gold"><i class="fas fa-chart-line"></i> متوسط</span></div>
+            <div class="cc-name">دورة STEP المتوسطة</div>
+            <div class="cc-sub">للطلاب الذين لديهم قاعدة لغوية ويريدون الارتقاء بمستواهم في STEP بشكل احترافي.</div>
+          </div>
+          <div class="cc-price-box">
+            <div class="cc-price-row">
+              <div class="cc-price">299 ر.س</div>
+              <div class="cc-orig">499 ر.س</div>
+              <div class="cc-disc">وفّر 40%</div>
+            </div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-meta">
+              <div class="cc-meta-item"><i class="fas fa-clock"></i> 10 أسابيع</div>
+              <div class="cc-meta-item"><i class="fas fa-video"></i> 60 محاضرة</div>
+              <div class="cc-meta-item"><i class="fas fa-users"></i> +1800 طالب</div>
+            </div>
+            <div class="cc-features">
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> تعمّق في Grammar المتقدم</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> استراتيجيات Reading & Listening</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> Vocabulary أكاديمي شامل</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> نموذجان كاملان (51 & 52) مع تصحيح</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> جلسات مراجعة مباشرة أسبوعية</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> مجموعة دعم على واتساب</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> شهادة إتمام الدورة</div>
+            </div>
+          </div>
+          <div class="cc-footer">
+            <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" class="btn btn-gold cc-cta btn-lg">
+              <i class="fas fa-graduation-cap"></i> سجّل الآن — الأكثر مبيعًا
+            </a>
+            <a href="https://t.me/Ayed_Academy_2026" target="_blank" class="cc-whatsapp" style="display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(34,163,217,0.12);border:1px solid rgba(34,163,217,0.3);color:#60CBFF;border-radius:10px;padding:12px;font-size:0.82rem;font-weight:800;text-decoration:none;">
+              <i class="fab fa-telegram"></i> استفسر عبر تيليجرام
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 3: Advanced -->
+        <div class="course-card" data-level="advanced">
+          <div class="cc-header">
+            <div class="cc-emoji">💎</div>
+            <div class="cc-badge"><span class="badge badge-purple"><i class="fas fa-rocket"></i> متقدم</span></div>
+            <div class="cc-name">دورة STEP المتقدمة</div>
+            <div class="cc-sub">للطلاب الطموحين الذين يستهدفون أعلى الدرجات. برنامج مكثف بأسلوب احترافي.</div>
+          </div>
+          <div class="cc-price-box">
+            <div class="cc-price-row">
+              <div class="cc-price">399 ر.س</div>
+              <div class="cc-orig">599 ر.س</div>
+              <div class="cc-disc">وفّر 33%</div>
+            </div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-meta">
+              <div class="cc-meta-item"><i class="fas fa-clock"></i> 6 أسابيع مكثفة</div>
+              <div class="cc-meta-item"><i class="fas fa-video"></i> 50 محاضرة</div>
+              <div class="cc-meta-item"><i class="fas fa-users"></i> +900 طالب</div>
+            </div>
+            <div class="cc-features">
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> محاكاة كاملة لاختبار STEP الفعلي</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> استراتيجيات إدارة الوقت</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> 4 نماذج كاملة مع تصحيح فوري</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> تغطية شاملة للنموذجين 51 & 52</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> مراجعة نهائية مكثفة</div>
+              <div class="cc-feat"><i class="fas fa-check-circle"></i> ضمان الرضا أو استرداد المبلغ</div>
+            </div>
+          </div>
+          <div class="cc-footer">
+            <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" class="btn btn-gold cc-cta btn-lg">
+              <i class="fas fa-graduation-cap"></i> سجّل الآن
+            </a>
+            <a href="https://t.me/Ayed_Academy_2026" target="_blank" class="cc-whatsapp" style="display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(34,163,217,0.12);border:1px solid rgba(34,163,217,0.3);color:#60CBFF;border-radius:10px;padding:12px;font-size:0.82rem;font-weight:800;text-decoration:none;">
+              <i class="fab fa-telegram"></i> استفسر عبر تيليجرام
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 4: Full Bundle -->
+        <div class="course-card" data-level="all" style="grid-column:1/-1;background:linear-gradient(135deg,var(--navy-deep),var(--navy));border-color:var(--gold);">
+          <div class="bundle-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;">
+            <div class="cc-header" style="border-left:1px solid var(--border);">
+              <div class="cc-emoji">👑</div>
+              <div class="cc-badge"><span class="badge badge-gold"><i class="fas fa-crown"></i> باقة شاملة</span></div>
+              <div class="cc-name">الباقة الشاملة — STEP 2026 Bundle</div>
+              <div class="cc-sub">كل ما تحتاجه للنجاح في مكان واحد — الدورتان التأسيسية والمتوسطة + مواد إضافية حصرية + جلسات خاصة.</div>
+              <div class="cc-price-box" style="padding:14px 0 0;background:transparent;border:none;margin-top:auto;">
+                <div class="cc-price-row">
+                  <div class="cc-price" style="font-size:2.5rem;">449 ر.س</div>
+                  <div class="cc-orig">900 ر.س</div>
+                  <div class="cc-disc" style="font-size:0.85rem;padding:5px 14px;">وفّر 50%+</div>
+                </div>
+              </div>
+            </div>
+            <div class="cc-body" style="padding:28px 24px;">
+              <div class="cc-features">
+                <div class="cc-feat"><i class="fas fa-check-circle"></i> شاملة: الدورتان التأسيسية + المتوسطة</div>
+                <div class="cc-feat"><i class="fas fa-check-circle"></i> 3 جلسات خاصة مع المدرب</div>
+                <div class="cc-feat"><i class="fas fa-check-circle"></i> مواد إضافية: كتب إلكترونية + ملخصات PDF</div>
+                <div class="cc-feat"><i class="fas fa-check-circle"></i> 6 نماذج اختبار كاملة مع تصحيح</div>
+                <div class="cc-feat"><i class="fas fa-check-circle"></i> وصول مدى الحياة لجميع المحاضرات</div>
+                <div class="cc-feat"><i class="fas fa-check-circle"></i> مجموعة VIP على واتساب</div>
+                <div class="cc-feat"><i class="fas fa-check-circle"></i> شهادة + ضمان النجاح</div>
+              </div>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+                <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" class="btn btn-gold btn-lg">
+                  <i class="fas fa-crown"></i> احصل على الباقة الشاملة
+                </a>
+                <button class="cc-whatsapp" style="width:auto;padding:12px 20px;background:rgba(34,163,217,0.12);border:1px solid rgba(34,163,217,0.3);color:#60CBFF;border-radius:10px;font-size:0.82rem;font-weight:800;cursor:pointer;" onclick="window.open('https://t.me/Ayed_Academy_2026','_blank')">
+                  <i class="fab fa-telegram"></i> تيليجرام
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GUARANTEE -->
+  <section class="section-sm" style="background:var(--bg2);">
+    <div class="container">
+      <div class="guarantee-strip">
+        <div class="section-eyebrow" style="display:table;margin:0 auto 12px;">
+          <i class="fas fa-shield-alt"></i> ضماناتنا
+        </div>
+        <h2 style="font-size:1.7rem;font-weight:900;margin-bottom:8px;">نضمن لك تجربة تعليمية استثنائية</h2>
+        <p style="color:var(--muted);font-size:0.92rem;">كل دورة في أكاديمية عايد مصحوبة بهذه الضمانات</p>
+        <div class="gs-badges">
+          <div class="gs-badge"><i class="fas fa-undo"></i> استرداد 100% خلال 7 أيام</div>
+          <div class="gs-badge"><i class="fas fa-infinity"></i> وصول مدى الحياة</div>
+          <div class="gs-badge"><i class="fas fa-headset"></i> دعم فني 7/24</div>
+          <div class="gs-badge"><i class="fas fa-certificate"></i> شهادة معتمدة</div>
+          <div class="gs-badge"><i class="fas fa-mobile-alt"></i> متاحة على جميع الأجهزة</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE TABLE -->
+  <section class="section" id="compare">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow"><i class="fas fa-balance-scale"></i> مقارنة الدورات</div>
+        <h2 class="section-title">قارن <span class="highlight">واختر الأنسب</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>الميزة</th>
+              <th>التأسيسية</th>
+              <th class="highlight-col">المتوسطة ⭐</th>
+              <th>المتقدمة</th>
+              <th>الباقة 👑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>السعر</td>
+              <td>199 ر.س</td>
+              <td class="highlight-col" style="color:var(--gold);font-weight:900;">299 ر.س</td>
+              <td>399 ر.س</td>
+              <td style="color:var(--gold);font-weight:900;">449 ر.س</td>
+            </tr>
+            <tr>
+              <td>عدد المحاضرات</td>
+              <td>40</td>
+              <td class="highlight-col">60</td>
+              <td>50</td>
+              <td>100+</td>
+            </tr>
+            <tr>
+              <td>المدة</td>
+              <td>8 أسابيع</td>
+              <td class="highlight-col">10 أسابيع</td>
+              <td>6 أسابيع</td>
+              <td>18 أسبوع</td>
+            </tr>
+            <tr>
+              <td>نماذج اختبار كاملة</td>
+              <td>1</td>
+              <td class="highlight-col">2</td>
+              <td>4</td>
+              <td>6</td>
+            </tr>
+            <tr>
+              <td>جلسات مباشرة أسبوعية</td>
+              <td class="cross">—</td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>تصحيح شخصي من المدرب</td>
+              <td class="cross">—</td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>مجموعة واتساب مخصصة</td>
+              <td class="cross">—</td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td>VIP</td>
+            </tr>
+            <tr>
+              <td>جلسات خاصة مع المدرب</td>
+              <td class="cross">—</td>
+              <td class="highlight-col cross">—</td>
+              <td class="cross">—</td>
+              <td><span class="check">3 جلسات</span></td>
+            </tr>
+            <tr>
+              <td>شهادة إتمام</td>
+              <td><span class="check">✓</span></td>
+              <td class="highlight-col"><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>ضمان الاسترداد</td>
+              <td>7 أيام</td>
+              <td class="highlight-col">7 أيام</td>
+              <td>14 يومًا</td>
+              <td>14 يومًا</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" style="background:var(--bg2);" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow"><i class="fas fa-star"></i> آراء الطلاب</div>
+        <h2 class="section-title">ماذا قال <span class="highlight">طلابنا؟</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="testi-mini-grid">
+        <div class="testi-mini">
+          <div class="tm-stars">★★★★★</div>
+          <p class="tm-text">"الدورة المتوسطة كانت نقطة تحوّل. استراتيجيات Reading غيّرت طريقة تعاملي مع النصوص كليًا."</p>
+          <div class="tm-author">
+            <div class="tm-avatar">ر</div>
+            <div>
+              <div class="tm-name">ريم المطيري</div>
+              <div class="tm-score">✅ نجحت في STEP 2025 | درجة 87</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-mini">
+          <div class="tm-stars">★★★★★</div>
+          <p class="tm-text">"كنت خايف من قسم Grammar، لكن بعد الدورة التأسيسية صارت أسهل قسم عندي. المدرب شرح بأسلوب رائع."</p>
+          <div class="tm-author">
+            <div class="tm-avatar">ع</div>
+            <div>
+              <div class="tm-name">عبدالله الزهراني</div>
+              <div class="tm-score">✅ نجح | درجة 79</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-mini">
+          <div class="tm-stars">★★★★★</div>
+          <p class="tm-text">"الباقة الشاملة تستاهل كل ريال — الجلسات الخاصة مع المدرب كانت الفرق الحقيقي."</p>
+          <div class="tm-author">
+            <div class="tm-avatar">ن</div>
+            <div>
+              <div class="tm-name">نورة العمري</div>
+              <div class="tm-score">🏆 درجة 93 — الأولى في دفعتها</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</div>
+        <h2 class="section-title">كل ما تريد <span class="highlight">معرفته</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            كيف أعرف أي دورة مناسبة لمستواي؟
+            <i class="fas fa-plus"></i>
+          </div>
+          <div class="faq-a">ننصح بحل الاختبار التجريبي المجاني أولًا — بعد الانتهاء ستحصل على توصية تلقائية بالدورة الأنسب لمستواك بناءً على نتيجتك في كل قسم.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            هل يمكنني الوصول للدورة بعد انتهائها؟
+            <i class="fas fa-plus"></i>
+          </div>
+          <div class="faq-a">نعم، جميع الدورات تأتي مع وصول مدى الحياة لجميع المحاضرات والمواد. يمكنك مراجعة المحتوى في أي وقت.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            هل الدورة مناسبة لاختبار STEP 2026 تحديدًا؟
+            <i class="fas fa-plus"></i>
+          </div>
+          <div class="faq-a">نعم، جميع دوراتنا محدّثة خصيصًا لتتوافق مع أسلوب ومتطلبات اختبار STEP 2026 بما يشمل النموذجين 51 و52.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            ما وسائل الدفع المتاحة؟
+            <i class="fas fa-plus"></i>
+          </div>
+          <div class="faq-a">ندعم جميع وسائل الدفع الإلكترونية: بطاقات فيزا / ماستركارد، مدى، آبل باي، وتحويل بنكي. التسجيل والدفع آمن 100%.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            هل يمكن استرداد المبلغ؟
+            <i class="fas fa-plus"></i>
+          </div>
+          <div class="faq-a">نعم، نقدم ضمان استرداد كامل خلال 7 أيام من تاريخ الاشتراك بدون شروط معقدة. رضاك هو أولويتنا.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            هل هناك شهادة بعد إتمام الدورة؟
+            <i class="fas fa-plus"></i>
+          </div>
+          <div class="faq-a">نعم، كل الدورات تمنحك شهادة إتمام رسمية من أكاديمية عايد يمكن مشاركتها على LinkedIn وسيرتك الذاتية.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="background:linear-gradient(135deg,var(--navy-deep),var(--navy));border-top:1px solid var(--border2);padding:100px 0;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(247,174,27,0.07),transparent);pointer-events:none;"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="section-eyebrow" style="display:table;margin:0 auto 20px;"><i class="fas fa-rocket"></i> الوقت الأنسب هو الآن</div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:16px;">
+        لا تؤجّل<span style="background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"> نجاحك!</span>
+      </h2>
+      <p style="color:var(--muted);font-size:1.05rem;max-width:520px;margin:0 auto 36px;line-height:1.85;">
+        سجّل الآن واستمتع بخصومات حصرية لفترة محدودة. آلاف الطلاب سبقوك — انضم إليهم اليوم.
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" class="btn btn-gold btn-xl">
+          <i class="fas fa-graduation-cap"></i> سجّل في الدورة الآن
+        </a>
+        <a href="quiz.html" class="btn btn-outline btn-xl">
+          <i class="fas fa-play-circle"></i> ابدأ الاختبار المجاني
+        </a>
+      </div>
+      <div style="margin-top:28px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://t.me/Ayed_Academy_2026" target="_blank" style="display:flex;align-items:center;gap:8px;color:#60a5fa;font-weight:800;font-size:0.88rem;"><i class="fab fa-telegram fa-lg"></i> تواصل عبر تيليجرام</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="images/logo.png" alt="أكاديمية عايد" class="footer-logo-img"/>
+          <div class="footer-logo-text">
+            <div class="footer-logo-title">أكاديمية عايد</div>
+            <div style="font-size:0.72rem;color:var(--muted)">AYED ACADEMY</div>
+          </div>
+        </div>
+        <p>منصة تعليمية متخصصة في تحضير اختبارات الكفاءة اللغوية الإنجليزية.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">روابط سريعة</div>
+        <div class="footer-links">
+          <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+          <a href="summaries.html"><i class="fas fa-book-open"></i> الملخصات</a>
+          <a href="quiz.html"><i class="fas fa-pen-fancy"></i> الاختبار</a>
+          <a href="https://mohhamed1520.github.io/ayedhelmstep/"><i class="fas fa-graduation-cap"></i> الدورات</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">تواصل</div>
+        <div class="footer-links">
+          <a href="https://t.me/Ayed_Academy_2026" target="_blank"><i class="fab fa-telegram"></i> تيليجرام الأكاديمية</a>
+          <a href="https://t.me/stepp2024" target="_blank"><i class="fab fa-telegram"></i> قناة أحدث التسريبات</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 أكاديمية عايد — جميع الحقوق محفوظة</p>
+      <div class="footer-social">
+        <a href="https://t.me/Ayed_Academy_2026" target="_blank" class="social-btn" title="تيليجرام"><i class="fab fa-telegram"></i></a>
+        <a href="https://t.me/stepp2024" target="_blank" class="social-btn" title="قناة أحدث التسريبات" style="color:#229ED9;"><i class="fab fa-telegram"></i></a>
+        <a href="https://mohhamed1520.github.io/ayedhelmstep/" target="_blank" class="social-btn" title="المتجر" style="color:var(--gold);"><i class="fas fa-store"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" aria-label="العودة للأعلى"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Navbar
+const navbar = document.getElementById('navbar');
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+});
+scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+document.getElementById('navToggle').addEventListener('click', () => {
+  const menu = document.getElementById('mobileMenu');
+  const icon = document.getElementById('navIcon');
+  const open = menu.classList.toggle('open');
+  icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+});
+
+// Level filter
+function filterCourses(level) {
+  document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+  event.target.closest('.level-tab').classList.add('active');
+  document.querySelectorAll('.course-card').forEach(card => {
+    if (level === 'all' || card.dataset.level === level || card.dataset.level === 'all') {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// FAQ toggle
+function toggleFaq(el) {
+  el.closest('.faq-item').classList.toggle('open');
+}
+
+// Animations
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.course-card, .testi-mini, .faq-item').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = `opacity 0.5s ease ${i * 0.06}s, transform 0.5s ease ${i * 0.06}s`;
+  obs.observe(el);
+});
+
+// Highlight recommended course from URL param
+const recommended = new URLSearchParams(window.location.search).get('rec');
+if (recommended) {
+  const levelMap = { foundation:'التأسيسية', intermediate:'المتوسطة', advanced:'المتقدمة' };
+  const name = levelMap[recommended];
+  if (name) {
+    document.querySelectorAll('.course-card').forEach(card => {
+      if (card.querySelector('.cc-name')?.textContent.includes(name)) {
+        card.classList.add('featured');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+}
+</script>
+
+<!-- ══ FLOATING AI ASSISTANT ══ -->
+<style>
+.ai-assistant-btn{position:fixed;bottom:90px;left:28px;z-index:950;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#0F355C,#1a4f82);border:2px solid rgba(247,174,27,0.3);box-shadow:0 8px 32px rgba(15,53,92,0.5);color:#F7AE1B;font-size:1.4rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s ease;animation:aiPulse 3s ease-in-out infinite;}
+@keyframes aiPulse{0%,100%{box-shadow:0 8px 32px rgba(15,53,92,0.5),0 0 0 0 rgba(247,174,27,0.3);}50%{box-shadow:0 8px 32px rgba(15,53,92,0.5),0 0 0 10px rgba(247,174,27,0);}}
+.ai-assistant-btn:hover{transform:scale(1.1);border-color:#F7AE1B;}
+.ai-notif-badge{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#F7AE1B;color:#000;font-size:0.62rem;font-weight:900;display:flex;align-items:center;justify-content:center;}
+.ai-chat-panel{position:fixed;bottom:165px;left:28px;z-index:960;width:360px;max-height:540px;background:#0d2441;border:1px solid rgba(247,174,27,0.25);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,0.5);display:none;flex-direction:column;overflow:hidden;}
+.ai-chat-panel.open{display:flex;animation:scaleIn .3s ease;}
+@keyframes scaleIn{from{transform:scale(0.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+.acp-header{background:linear-gradient(135deg,#0F355C,#0a2440);padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(247,174,27,0.15);flex-shrink:0;}
+.acp-avatar{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,rgba(247,174,27,0.3),rgba(15,53,92,0.8));border:1px solid rgba(247,174,27,0.25);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.acp-info{flex:1;}.acp-name{font-weight:900;font-size:0.9rem;color:#F7AE1B;}.acp-status{font-size:0.68rem;color:#4ade80;}
+.acp-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:1rem;cursor:pointer;padding:4px 8px;border-radius:6px;transition:color .2s;}.acp-close:hover{color:#ef4444;}
+.acp-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;}
+.acp-msg{max-width:92%;padding:10px 14px;border-radius:14px;font-size:0.83rem;line-height:1.65;}
+.acp-msg.bot{background:rgba(247,174,27,0.08);border:1px solid rgba(247,174,27,0.15);color:rgba(255,255,255,0.85);align-self:flex-start;border-bottom-right-radius:4px;}
+.acp-msg.user{background:#0F355C;border:1px solid rgba(247,174,27,0.2);color:#fff;align-self:flex-end;border-bottom-left-radius:4px;}
+.bot-name{font-size:0.65rem;color:#F7AE1B;font-weight:700;margin-bottom:4px;}
+.acp-typing{display:flex;align-items:center;gap:6px;padding:8px 14px;font-size:0.74rem;color:rgba(255,255,255,0.4);flex-shrink:0;}
+.acp-typing .dot{width:6px;height:6px;border-radius:50%;background:#F7AE1B;animation:tDot 1.2s ease-in-out infinite;}
+.acp-typing .dot:nth-child(2){animation-delay:.2s;}.acp-typing .dot:nth-child(3){animation-delay:.4s;}
+@keyframes tDot{0%,80%,100%{transform:scale(0.6);opacity:0.4;}40%{transform:scale(1);opacity:1;}}
+.acp-quick-btns{padding:10px 14px;border-top:1px solid rgba(255,255,255,0.06);display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0;background:rgba(0,0,0,0.15);}
+.acp-quick{padding:5px 12px;border-radius:50px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-family:inherit;font-size:0.72rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.acp-quick:hover{border-color:rgba(247,174,27,0.4);color:#F7AE1B;background:rgba(247,174,27,0.08);}
+.acp-input-row{padding:12px 14px;border-top:1px solid rgba(255,255,255,0.06);display:flex;gap:8px;flex-shrink:0;background:#0d2441;}
+.acp-input{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:50px;padding:8px 14px;color:#fff;font-family:inherit;font-size:0.84rem;outline:none;transition:border-color .2s;direction:rtl;}
+.acp-input:focus{border-color:rgba(247,174,27,0.4);}.acp-input::placeholder{color:rgba(255,255,255,0.3);}
+.acp-send{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F7AE1B,#ffd168);border:none;color:#000;font-size:0.85rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0;}
+.acp-send:hover{transform:scale(1.1);}
+@media(max-width:480px){.ai-chat-panel{width:calc(100vw - 20px);left:10px;bottom:155px;}.ai-assistant-btn{left:16px;bottom:80px;}}
+</style>
+<button class="ai-assistant-btn" id="aiAssistantBtn" onclick="toggleAIChat3()" aria-label="المساعد الذكي">
+  <i class="fas fa-robot"></i>
+  <span class="ai-notif-badge" id="aiNotifBadge3">!</span>
+</button>
+<div class="ai-chat-panel" id="aiChatPanel3">
+  <div class="acp-header">
+    <div class="acp-avatar">🤖</div>
+    <div class="acp-info">
+      <div class="acp-name">مساعد عايد الذكي</div>
+      <div class="acp-status">● متاح دائمًا</div>
+    </div>
+    <button class="acp-close" onclick="toggleAIChat3()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="acp-messages" id="aiMessages3">
+    <div class="acp-msg bot">
+      <div class="bot-name">مساعد عايد</div>
+      مرحبًا! 👋 أنا هنا لمساعدتك في اختيار الدورة المناسبة لك.<br><br>
+      هل تحتاج مساعدة في اختيار الدورة؟
+    </div>
+  </div>
+  <div id="aiTyping3" class="acp-typing" style="display:none">
+    <span>يكتب...</span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <div class="acp-quick-btns">
+    <button class="acp-quick" onclick="aiQ3('which')">أي دورة تناسبني؟</button>
+    <button class="acp-quick" onclick="aiQ3('price')">ما أسعار الدورات؟</button>
+    <button class="acp-quick" onclick="aiQ3('foundation')">الدورة التأسيسية</button>
+    <button class="acp-quick" onclick="aiQ3('intermediate')">الدورة المتوسطة</button>
+    <button class="acp-quick" onclick="aiQ3('advanced')">الدورة المتقدمة</button>
+    <button class="acp-quick" onclick="aiQ3('register')">كيف أسجّل؟</button>
+    <button class="acp-quick" onclick="aiQ3('quiz')">الاختبار التجريبي</button>
+  </div>
+  <div class="acp-input-row">
+    <input type="text" class="acp-input" id="aiInput3" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendAI3()"/>
+    <button class="acp-send" onclick="sendAI3()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+<script>
+const aiDB3 = {
+  which: `🎯 لاختيار الدورة المناسبة:\n\nأولًا — حل الاختبار التجريبي المجاني:\n<a href="quiz.html" style="color:#F7AE1B">quiz.html ←</a>\n\nثم بناءً على نتيجتك:\n📘 أقل من 60% → التأسيسية (199 ر.س)\n📗 60-80% → المتوسطة (299 ر.س)\n📙 أكثر من 80% → المتقدمة (399 ر.س)\n\n💬 استفسر مباشرة: <a href="https://t.me/Ayed_Academy_2026" target="_blank" style="color:#F7AE1B">t.me/Ayed_Academy_2026</a>`,
+  price: `💰 أسعار دورات أكاديمية عايد:\n\n📘 التأسيسية: 199 ر.س\n📗 المتوسطة: 299 ر.س\n📙 المتقدمة: 399 ر.س\n📦 الباقة الكاملة: 449 ر.س\n\n🔥 للعروض والخصومات:\n<a href="https://t.me/Ayed_Academy_2026" target="_blank" style="color:#F7AE1B">t.me/Ayed_Academy_2026 ←</a>`,
+  foundation: `📘 الدورة التأسيسية — 199 ر.س\n\n✅ مثالية لمن نتيجته أقل من 60%\n✅ تأسيس قوي في جميع الأقسام\n✅ شرح مبسّط من الصفر\n✅ تمارين تفاعلية مكثّفة\n✅ متابعة مستمرة من المدرب\n\n💬 للتسجيل: <a href="https://t.me/Ayed_Academy_2026" target="_blank" style="color:#F7AE1B">t.me/Ayed_Academy_2026</a>`,
+  intermediate: `📗 الدورة المتوسطة — 299 ر.س\n\n✅ مثالية لمن نتيجته 60-80%\n✅ تعمّق في مهارات STEP\n✅ استراتيجيات الإجابة السريعة\n✅ نماذج مشابهة للاختبار الحقيقي\n✅ مراجعات أسبوعية\n\n💬 للتسجيل: <a href="https://t.me/Ayed_Academy_2026" target="_blank" style="color:#F7AE1B">t.me/Ayed_Academy_2026</a>`,
+  advanced: `📙 الدورة المتقدمة — 399 ر.س\n\n✅ مثالية لمن نتيجته أكثر من 80%\n✅ استراتيجيات متقدمة لأعلى الدرجات\n✅ التعامل مع أصعب الأسئلة\n✅ تحليل مفصّل لنقاط الضعف\n✅ نماذج تنافسية متقدمة\n\n💬 للتسجيل: <a href="https://t.me/Ayed_Academy_2026" target="_blank" style="color:#F7AE1B">t.me/Ayed_Academy_2026</a>`,
+  register: `📝 للتسجيل في أي دورة:\n\n1️⃣ حل الاختبار التجريبي لمعرفة مستواك\n2️⃣ اختر الدورة المناسبة\n3️⃣ تواصل مع الأكاديمية عبر تيليجرام\n4️⃣ أكمل إجراءات التسجيل\n\n📩 تيليجرام:\n<a href="https://t.me/Ayed_Academy_2026" target="_blank" style="color:#F7AE1B">t.me/Ayed_Academy_2026 ←</a>`,
+  quiz: `📝 الاختبار التجريبي:\n\n100 سؤال مجاني بأسلوب STEP الحقيقي!\nيساعدك على معرفة مستواك واختيار الدورة المناسبة.\n\n🔗 <a href="quiz.html" style="color:#F7AE1B">ابدأ الاختبار الآن ←</a>`,
+};
+function toggleAIChat3(){
+  const p=document.getElementById('aiChatPanel3');p.classList.toggle('open');
+  if(p.classList.contains('open'))document.getElementById('aiNotifBadge3').style.display='none';
+}
+function aiQ3(key){
+  const lbl={which:'أي دورة تناسبني؟',price:'أسعار الدورات',foundation:'الدورة التأسيسية',intermediate:'الدورة المتوسطة',advanced:'الدورة المتقدمة',register:'كيف أسجّل؟',quiz:'الاختبار التجريبي'};
+  addMsg3(lbl[key]||key,'user');
+  const t=document.getElementById('aiTyping3');t.style.display='flex';
+  setTimeout(()=>{t.style.display='none';addBot3(aiDB3[key]||`تواصل معنا: <a href="https://t.me/Ayed_Academy_2026" target="_blank" style="color:#F7AE1B">t.me/Ayed_Academy_2026</a>`);},900);
+}
+function sendAI3(){
+  const inp=document.getElementById('aiInput3');const msg=inp.value.trim();if(!msg)return;
+  addMsg3(msg,'user');inp.value='';
+  const t=document.getElementById('aiTyping3');t.style.display='flex';
+  const low=msg.toLowerCase().replace(/[أإآا]/g,'ا').replace(/[ةه]/g,'ه');
+  let resp;
+  if(low.includes('اي دوره')||low.includes('مناسب')||low.includes('which'))resp=aiDB3.which;
+  else if(low.includes('سعر')||low.includes('ثمن')||low.includes('كم')||low.includes('price'))resp=aiDB3.price;
+  else if(low.includes('تاسيس')||low.includes('foundation')||low.includes('مبتدئ'))resp=aiDB3.foundation;
+  else if(low.includes('متوسط')||low.includes('intermediate'))resp=aiDB3.intermediate;
+  else if(low.includes('متقدم')||low.includes('advanced'))resp=aiDB3.advanced;
+  else if(low.includes('سجل')||low.includes('تسجيل')||low.includes('register'))resp=aiDB3.register;
+  else if(low.includes('اختبار')||low.includes('quiz'))resp=aiDB3.quiz;
+  else if(low.includes('شكر')||low.includes('ممنون'))resp='العفو! 😊 هل تحتاج مساعدة أخرى؟';
+  else resp=`شكرًا! 📩 للمزيد من المعلومات:\n<a href="https://t.me/Ayed_Academy_2026" target="_blank" style="color:#F7AE1B">t.me/Ayed_Academy_2026 ←</a>`;
+  setTimeout(()=>{t.style.display='none';addBot3(resp);},Math.min(700+msg.length*12,1800));
+}
+function addMsg3(text,type){const msgs=document.getElementById('aiMessages3');const d=document.createElement('div');d.className='acp-msg '+type;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function addBot3(html){const msgs=document.getElementById('aiMessages3');const d=document.createElement('div');d.className='acp-msg bot';d.innerHTML=`<div class="bot-name">مساعد عايد</div>${html.replace(/\n/g,'<br>')}`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+</script>
+</body>
+</html>
